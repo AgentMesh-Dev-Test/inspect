@@ -1842,6 +1842,16 @@
           "source": {
             "said": "The coordinator, 2026-11-27: the harness list counts beta as Partly while the platforms data does not lower a rating for beta (follow the platforms data); 'O' letter icons for ChatGPT and opencode; the comma wrap in destination lists on the Portability and Run it in lines."
           }
+        },
+        {
+          "id": "F6.R14",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "The agent's view shall draw the Portability tab, from the same data and with every line the tab showed before kept word for word, in this order: the Coupling level, a dark panel with the grade (Low, Moderate or High) in large text beside a three-segment scale whose current segment is filled, and three one-line reasons each with an icon (what ties it to its vendor and how heavily, how many of the nine portability basics it follows, and where it runs or moves with swaps, not known or gaps); then Follows N of 9 basics grouped Missing, Not known, Followed and For what it also does, each status a pill with its word and a shape; then How tied it is, with Built on and the summary sentence, its rows grouped Tied to the vendor and Not tied, each starting with a pill that says outright whether it is tied (Tied, light; Tied, moderate; Tied, heavy; Not tied), a category icon, its link and its words; then Run it in, its cards unchanged; then Moving it, one drawer for each destination (its difficulty, its name and its counts) holding its summary and one drawer for each feature (its grade, its name, its answer kind and part count) holding Becomes, What differs, What it takes and Why. Each section is a drawer, open until closed, with an icon in a tile and its summary line in the header; no signal rests on color alone, body text is 16 px and nothing is under 14 px. The grade comes from this rule over what the report already holds. Each tie is light when swapping it takes settings or one file, moderate when it takes up to four files, and heavy when it takes five or more files, a runtime or a rewrite for each tool. The grade is High when any tie is heavy, or when every destination Migrate checked has a gap. It is Low when there is no tie, or only light ties, and at least two thirds of the basics are followed and no destination has a gap. Otherwise it is Moderate.",
+          "source": {
+            "said": "The owner, 2026-12-06, approved the Portability tab's redesign from a prototype (\"build it for real\"), after an earlier mock that cut content (\"you gutted the content... all I wanted was it formatted and grouped better\"): portability is the subject and moving is a follow-on; every line the tab showed stays, word for word, from the same data."
+          }
         }
       ],
       "acceptance": [
@@ -1929,6 +1939,20 @@
           "gherkin": "Scenario: Harness cards read cleanly\n  Given the preferred harnesses opencode, ChatGPT and Codex\n  When the view draws Run it in\n  Then each card's icon is its maker's mark, not a letter\n  And each item of a list on the Portability tab keeps its comma with it on one line",
           "checks": [
             "F6.R13"
+          ]
+        },
+        {
+          "id": "F6.A13",
+          "gherkin": "Scenario: The Portability tab's order and drawers\n  Given a report with a reading, the guidance, Run it in and Moving it\n  When the view draws the Portability tab\n  Then the Coupling level comes first, then the basics, how tied it is, Run it in and Moving it, each a drawer that is open\n  And each basic and each row says its state in a word with a shape\n  And every line the tab showed before is still there",
+          "checks": [
+            "F6.R14"
+          ]
+        },
+        {
+          "id": "F6.A14",
+          "gherkin": "Scenario: The coupling level\n  Given light and moderate ties, 2 of 4 basics followed and no gap\n  Then the grade is Moderate\n  And with a tie that takes five files to swap it is High\n  And with no tie and two thirds of the basics followed it is Low\n  And with a gap in every destination checked it is High",
+          "checks": [
+            "F6.R14"
           ]
         }
       ]
