@@ -26,7 +26,22 @@
     system, with its icon, its name, required or optional as a word and a
     shape, and what the person supplies; then what it spends and what it can
     do on its own.
-  - Portability (0.7.0, was Could it move? from 0.6.0): first, how many of
+  - Portability, from 0.10.0 in this order, each section a drawer open until
+    closed (an icon in a tile and its summary line in the header): the
+    Coupling level, a dark panel with the grade (Low, Moderate, High) beside
+    a three-segment scale and three one-line reasons; the basics grouped
+    Missing, Not known, Followed and For what it also does, each a pill with
+    a word and a shape; How tied it is, its rows grouped Tied to the vendor
+    and Not tied, each starting with a pill that says whether it is tied;
+    Run it in; and Moving it, a drawer for each destination holding a drawer
+    for each feature. The grade's rule, over what the report holds: a tie is
+    light when swapping it takes settings or one file, moderate when it takes
+    up to four files, heavy when it takes five or more files, a runtime or a
+    rewrite for each tool; High when any tie is heavy or every destination
+    checked has a gap; Low when there is no tie, or only light ones, with at
+    least two thirds of the basics followed and no gap; otherwise Moderate.
+    Every line of 0.9.1's tab is still drawn, from the same data. Before that
+    (0.7.0, was Could it move? from 0.6.0): first, how many of
     the basics of AgentMesh's portability guidance for builders it follows,
     one line each, followed, missing or not known; then what it is built on
     and how tied it is, one row for each category it uses, with how open
@@ -306,17 +321,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .move-lead .k { display: block; color: var(--muted); font-size: 0.94em; }
 .move-lead .v { font-size: 1.25em; font-weight: 700; line-height: 1.3; }
 .move-lead .under { color: var(--muted); }
-.ties { font-size: 1.05em; line-height: 1.5; max-width: 100ch; margin: calc(var(--s) * 1.25) 0 0; }
 .lv.fact, .lv.fact .word { color: var(--text); }
 .lv.fact.dim, .lv.fact.dim .word { color: var(--muted); font-weight: 500; }
-.tie-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-.tie-list > li { border-bottom: 1px solid var(--border); padding: calc(var(--s) * 0.6) calc(var(--s) * 0.5); display: grid; grid-template-columns: 10em 16em minmax(0, 1fr); gap: calc(var(--s) * 0.3) calc(var(--s) * 1.5); align-items: baseline; }
 .tie-body { display: grid; gap: calc(var(--s) * 0.4); min-width: 0; max-width: 76ch; }
-.tie-name { font-weight: 650; justify-self: start; }
 .tie-what, .cell-what, .tie-also { color: var(--muted); overflow-wrap: anywhere; }
 .tie-need { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.15em calc(var(--s) * 1.25); }
 .tie-need .k, .work .k { color: var(--muted); }
-.tie-swap { color: var(--muted); }
 .move-all { margin-top: calc(var(--s) * 0.5); }
 .dest-head .host { margin-left: auto; font-size: 0.94em; }
 .dest-full .ref { display: inline; }
@@ -339,20 +349,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .db-line { margin-top: calc(var(--s) * 2.5); color: var(--muted); font-size: 0.875em; }
 .dlg-body .lv { margin-top: calc(var(--s) * 0.25); }
 @media (max-width: 640px) {
-  .tie-list > li { grid-template-columns: 9em minmax(0, 1fr); }
-  .tie-list > li .tie-swap { grid-column: 2; }
   .cells { grid-template-columns: minmax(0, 1fr); }
   .dest { padding: calc(var(--s) * 1.5) calc(var(--s) * 1.25); }
 }
 
 /* Portability (0.7.0): the guidance's basics, then Run it in */
-.guide-lead { display: flex; flex-wrap: wrap; gap: calc(var(--s) * 0.5) calc(var(--s) * 1.5); align-items: baseline; margin-bottom: calc(var(--s) * 1); }
-.guide-lead .v { font-size: 1.25em; font-weight: 700; line-height: 1.3; }
-.marks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-.takes-all { margin: 0 0 calc(var(--s) * 1); line-height: 1.5; max-width: 80ch; }
-.marks > li { border-bottom: 1px solid var(--border); padding: calc(var(--s) * 0.6) calc(var(--s) * 0.5); display: grid; grid-template-columns: 8.5em minmax(0, 18em) minmax(0, 1fr); gap: calc(var(--s) * 0.3) calc(var(--s) * 1.5); align-items: baseline; }
-.marks .says { color: var(--muted); overflow-wrap: anywhere; }
-.marks .t { font-weight: 650; }
 .mark { display: inline-flex; gap: 0.45em; align-items: center; color: var(--text); font-weight: 600; white-space: nowrap; }
 .mark.dim { color: var(--muted); font-weight: 500; }
 .sub-h { margin: calc(var(--s) * 2) 0 calc(var(--s) * 0.5); color: var(--muted); font-size: 0.94em; font-weight: 600; }
@@ -369,24 +370,83 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pick p { color: var(--text); }
 .change { margin-top: calc(var(--s) * 1); }
 @media (max-width: 640px) {
-  .marks > li { grid-template-columns: 7.5em minmax(0, 1fr); }
-  .marks > li .says { grid-column: 2; }
   .run { padding: calc(var(--s) * 1.25); }
 }
 
-/* Moving it (0.9.0): one row for each destination; opened, the parts by answer */
-.rows.moving .toggle { grid-template-columns: 1em 40px minmax(0, 1fr) auto; align-items: center; }
-.rows.moving .toggle .side { justify-self: end; }
-.rows.moving .detail { padding-left: calc(var(--s) * 0.5 + 1em + 40px + var(--s) * 1.5); max-width: 90ch; gap: calc(var(--s) * 2); }
+/* Portability (0.10.0): drawers, pills and the coupling level. Every signal
+   is a word and a shape; the colors only repeat them. */
+:root {
+  --pl-miss-bg: rgba(179, 38, 30, 0.12); --pl-miss-fg: #9b2c1f;
+  --pl-ok-bg: rgba(10, 107, 78, 0.13); --pl-ok-fg: #0a6b4e;
+  --pl-tl-bg: rgba(224, 142, 23, 0.24); --pl-tl-fg: #7a4500;
+  --pl-tm-bg: rgba(179, 38, 30, 0.1); --pl-tm-fg: #8f2a1d;
+  --pl-th-bg: rgba(179, 38, 30, 0.2); --pl-th-fg: #7e1f15;
+  --pl-unk-bg: rgba(93, 100, 113, 0.15); --pl-unk-fg: var(--muted);
+}
+:root[data-scheme="dark"] {
+  --pl-miss-bg: rgba(255, 143, 134, 0.16); --pl-miss-fg: #ffb0a8;
+  --pl-ok-bg: rgba(67, 214, 166, 0.16); --pl-ok-fg: #5fe0b6;
+  --pl-tl-bg: rgba(245, 188, 100, 0.2); --pl-tl-fg: #f5bc64;
+  --pl-tm-bg: rgba(255, 143, 134, 0.14); --pl-tm-fg: #ffb0a8;
+  --pl-th-bg: rgba(255, 143, 134, 0.24); --pl-th-fg: #ffc4be;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-scheme="light"]) {
+    --pl-miss-bg: rgba(255, 143, 134, 0.16); --pl-miss-fg: #ffb0a8;
+    --pl-ok-bg: rgba(67, 214, 166, 0.16); --pl-ok-fg: #5fe0b6;
+    --pl-tl-bg: rgba(245, 188, 100, 0.2); --pl-tl-fg: #f5bc64;
+    --pl-tm-bg: rgba(255, 143, 134, 0.14); --pl-tm-fg: #ffb0a8;
+    --pl-th-bg: rgba(255, 143, 134, 0.24); --pl-th-fg: #ffc4be;
+  }
+}
+.pill { display: inline-flex; gap: 0.4em; align-items: center; font-weight: 650; font-size: 0.94em; line-height: 1.3; padding: 0.15em 0.8em 0.15em 0.55em; border-radius: 999px; width: max-content; max-width: 100%; height: max-content; white-space: nowrap; }
+.pill svg { flex: none; }
+.pill-miss { background: var(--pl-miss-bg); color: var(--pl-miss-fg); }
+.pill-ok, .pill-nt { background: var(--pl-ok-bg); color: var(--pl-ok-fg); }
+.pill-tl { background: var(--pl-tl-bg); color: var(--pl-tl-fg); }
+.pill-tm { background: var(--pl-tm-bg); color: var(--pl-tm-fg); }
+.pill-th { background: var(--pl-th-bg); color: var(--pl-th-fg); }
+.pill-unk, .pill-na { background: var(--pl-unk-bg); color: var(--pl-unk-fg); }
+.sico { display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--text) 8%, var(--bg)); color: var(--accent); }
+.sico.big { width: 56px; height: 56px; border-radius: 14px; }
+.panel .dw { border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.2); background: var(--surface); margin: 0 0 calc(var(--s) * 2.5); min-width: 0; }
+.dw-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 calc(var(--s) * 2); }
+.panel .dw-h2 { margin: 0; font-size: 1em; font-weight: 650; flex: 1 1 18em; min-width: 0; }
+.dw-t, .dw-r { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; min-height: 44px; }
+.dw-t { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--s) * 0.75) calc(var(--s) * 1.5); padding: calc(var(--s) * 1.5) calc(var(--s) * 2); }
+.dw-t:focus-visible, .dw-r:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.dw-title { font-size: 1.2em; font-weight: 700; line-height: 1.3; }
+.dw-sub { font-weight: 400; color: var(--muted); min-width: 0; flex: 1 1 14em; }
+.dw-t .chev, .dw-r .chev { color: var(--muted); width: 1em; flex: none; }
+.dw-aside { display: inline-flex; align-items: center; min-height: 44px; padding: 0 calc(var(--s) * 2); margin-left: calc(var(--s) * 4); }
+.dw-body { padding: 0 calc(var(--s) * 2.5) calc(var(--s) * 2.25) calc(var(--s) * 5.75); display: grid; gap: calc(var(--s) * 1.5); min-width: 0; }
+.grp { display: grid; }
+.panel .grp-h { margin: 0; padding: calc(var(--s) * 0.75) 0 calc(var(--s) * 0.4); font-size: 0.94em; font-weight: 650; color: var(--muted); letter-spacing: 0; }
+.pr { display: grid; grid-template-columns: 11em minmax(0, 1.1fr) minmax(0, 1fr); gap: calc(var(--s) * 0.5) calc(var(--s) * 1.5); padding: calc(var(--s) * 0.9) 0; border-top: 1px solid var(--border); align-items: start; }
+.pr b { font-weight: 650; overflow-wrap: anywhere; }
+.pr .n { color: var(--muted); overflow-wrap: anywhere; }
+.tie-name { font-weight: 650; justify-self: start; }
+.ia { display: inline-flex; gap: calc(var(--s) * 0.75); align-items: center; }
+.ia svg { color: var(--accent); }
+.tie-what { display: grid; gap: 0.1em; }
+.tie-open { font-size: 0.94em; }
+.dw-body .move-lead { margin-bottom: 0; }
+.runs { margin-top: 0; }
+.dr { border-top: 1px solid var(--border); }
+.dr > .dw-h3 { margin: 0; font-size: 1em; font-weight: 400; color: var(--text); letter-spacing: 0; }
+.panel .dr > .dw-h3 { margin: 0; color: var(--text); font-size: 1em; }
+.dw-r { display: grid; grid-template-columns: 1em 10.5em minmax(0, 1fr); gap: calc(var(--s) * 0.2) calc(var(--s) * 1.25); align-items: baseline; padding: calc(var(--s) * 1) 0; }
+.dw-r > .dw-name, .dw-r > .dw-line { grid-column: 3; }
+.dw-name { font-weight: 650; overflow-wrap: anywhere; }
+.dw-line { color: var(--muted); overflow-wrap: anywhere; }
+.dr-body { padding: calc(var(--s) * 0.5) 0 calc(var(--s) * 1.5) calc(var(--s) * 2); display: grid; gap: calc(var(--s) * 1.5); min-width: 0; }
+.dr-feature .dr-body { padding-left: calc(var(--s) * 2); }
 .pick-line { max-width: 70ch; }
-.rows.moving .toggle .name { font-weight: 650; }
 .mv-summary { max-width: 76ch; }
-.mv-group h4 { margin: 0 0 calc(var(--s) * 0.75); font-size: 1em; font-weight: 700; }
-.mv-group h4 .n, .mv-name .n { color: var(--muted); font-weight: 500; font-size: 0.94em; font-variant-numeric: tabular-nums; }
-.mv-items { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--s) * 1.5); }
-.mv-item { display: grid; gap: calc(var(--s) * 0.5); padding-bottom: calc(var(--s) * 1.5); border-bottom: 1px solid var(--border); min-width: 0; }
-.mv-item:last-child { border-bottom: 0; padding-bottom: 0; }
-.mv-name { margin: 0; font-weight: 650; display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; align-items: baseline; overflow-wrap: anywhere; }
+.mv-group { display: grid; gap: 0; }
+.mv-group h4 { margin: 0 0 calc(var(--s) * 0.25); font-size: 0.94em; font-weight: 650; color: var(--muted); }
+.mv-group h4 .n, .mv-name .n { color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.mv-item { display: grid; gap: calc(var(--s) * 1); min-width: 0; }
 .mv-dl { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: calc(var(--s) * 0.4) calc(var(--s) * 1.5); margin: 0; align-items: baseline; }
 .mv-dl dt { color: var(--muted); font-size: 0.94em; }
 .mv-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
@@ -397,13 +457,32 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mv-at { color: var(--muted); }
 .mv-status { margin-top: 0; margin-bottom: calc(var(--s) * 1.5); }
 .mv-failed { display: flex; gap: 0.4em; align-items: center; max-width: 70ch; }
-@media (max-width: 640px) {
-  .rows.moving .toggle { grid-template-columns: 1em 40px minmax(0, 1fr); align-items: start; }
-  .rows.moving .toggle .side { grid-column: 3; justify-self: start; }
-  .rows.moving .detail { padding-left: calc(var(--s) * 0.5 + 1em + var(--s) * 0.75); }
+/* The coupling level: a dark panel, in light and in dark, with its own colors. */
+.couple { background: #16262b; border: 1px solid #3a5057; color: #f3f4f0; border-radius: calc(var(--radius) * 1.2); padding: calc(var(--s) * 2.25) calc(var(--s) * 2.5); margin: 0 0 calc(var(--s) * 2.5); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: calc(var(--s) * 2) calc(var(--s) * 3); align-items: center; }
+.couple .cg { display: flex; gap: calc(var(--s) * 1.75); align-items: center; }
+.couple .lab { color: #c9d3cf; }
+.couple .grade { display: flex; gap: 0.4em; align-items: center; font-size: 1.9em; font-weight: 800; line-height: 1.15; color: #f7b955; }
+.couple .sico { background: #24383e; color: #f7b955; }
+.couple .meter { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #5b7279; border-radius: 999px; overflow: hidden; background: #0f1d22; text-align: center; max-width: 30em; }
+.couple .meter > span { display: inline-flex; gap: 0.4em; align-items: center; justify-content: center; padding: 0.4em 0.5em; color: #c9d3cf; font-size: 0.94em; }
+.couple .meter > span.on { background: #f2a93b; color: #1a1206; font-weight: 800; }
+.couple .why { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; display: grid; gap: calc(var(--s) * 0.75); }
+.couple .why li { display: flex; gap: calc(var(--s) * 1.25); align-items: center; color: #e7efec; }
+.couple .why svg { color: #f7b955; flex: none; }
+@media (max-width: 680px) {
+  .couple { grid-template-columns: minmax(0, 1fr); padding: calc(var(--s) * 2); }
+  .couple .grade { font-size: 1.7em; }
+  .dw-t { padding: calc(var(--s) * 1.25) calc(var(--s) * 1.5); }
+  .dw-body { padding-left: calc(var(--s) * 1.5); padding-right: calc(var(--s) * 1.5); }
+  .dw-aside { margin-left: calc(var(--s) * 1.5); padding-top: 0; }
+  .pr { grid-template-columns: minmax(0, 1fr); gap: calc(var(--s) * 0.35); }
+  .dw-r { grid-template-columns: 1em minmax(0, 1fr); }
+  .dw-r > .mark, .dw-r > .dw-name, .dw-r > .dw-line { grid-column: 2; }
+  .dr-body, .dr-feature .dr-body { padding-left: 0; }
   .mv-dl { grid-template-columns: 1fr; gap: 0; }
   .mv-dl dd { margin-bottom: calc(var(--s) * 0.6); }
 }
+
 
 .toast { position: fixed; right: calc(var(--s) * 2); bottom: calc(var(--s) * 2); background: var(--text); color: var(--bg); border-radius: var(--radius); padding: calc(var(--s) * 0.75) calc(var(--s) * 1.5); font-size: 0.94em; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 20; }
 .toast.on { opacity: 1; }
@@ -480,7 +559,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   const root = document.documentElement;
   const app = document.getElementById("app");
   const layer = document.getElementById("layer");
-  const state = { initialized: false, ready: false, locale: undefined, width: null, doc: null, params: null, tab: TABS[0].id, level: "all", open: new Set(), viewer: null, viewerFrom: null, place: null, allPlatforms: false };
+  const state = { initialized: false, ready: false, locale: undefined, width: null, doc: null, params: null, tab: TABS[0].id, level: "all", open: new Set(), drawers: new Map(), viewer: null, viewerFrom: null, place: null, allPlatforms: false };
   let seq = 0;
   const waiting = new Map();
 
@@ -585,7 +664,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
       else n.setAttribute(k, v === true ? "" : String(v));
     }
     if (attrs?.["data-k"]) keyed.set(String(attrs["data-k"]), n);
-    for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) n.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false) n.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
     return n;
   };
   // Markup drawn from this file's own constants only, never from the report.
@@ -636,6 +715,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
     commands: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7.5 10 3 2.5-3 2.5M12.5 15.5h4"/>',
     agents: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.6 19.6c.6-3.3 2.8-5.1 5.4-5.1s4.8 1.8 5.4 5.1"/><circle cx="16.6" cy="9.6" r="2.6"/><path d="M15.8 14.7c2.4.1 4.1 1.8 4.7 4.9"/>',
     hooks: '<path d="M13.2 2.8 5.6 13.2h5.6L10 21.2l8.4-10.6h-5.6z"/>',
+    // 0.10.0: the Portability tab's drawers and its categories.
+    chain: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    server: '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+    truck: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+    gauge: '<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>',
+    activity: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+    box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+    db: '<ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v13c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-13M4 12c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/>',
+    approve: '<circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.5 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.2 1.4M15.5 18l2 2 4-4"/>',
+    package: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M8 6l8 4"/>',
     rules: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><path d="m3.6 6.5 1.2 1.2 2-2.2M3.6 12l1.2 1.2 2-2.2M3.6 17.5l1.2 1.2 2-2.2"/>',
   };
   const icon = (name, size = 20) => svgOf(ICONS[name], { size, box: 24, stroke: true });
@@ -1705,26 +1794,116 @@ button { font: inherit; color: inherit; cursor: pointer; }
       return i === 0 ? [item] : [last ? " and " : " ", item];
     });
   };
-  // The guidance's basics, the answer first: how many it follows.
+  // ── Drawers, pills and the coupling level (0.10.0) ──
+  // Every section of the Portability tab is a drawer, open until the person
+  // closes it; Moving it holds a drawer for each destination and, inside, one
+  // for each feature. A drawer's header is one real button; the state is kept
+  // across redraws (a copy of the report arriving) in state.drawers.
+  const drawerOpen = (key, dflt) => (state.drawers.has(key) ? state.drawers.get(key) : dflt);
+  const toggleDrawer = (key, dflt) => { state.drawers.set(key, !drawerOpen(key, dflt)); draw(); resize(); };
+  const chev = (open) => el("span", { class: "chev", "aria-hidden": "true", text: open ? "▾" : "▸" });
+  function section(key, ic, title, sub, kids, aside = null) {
+    const open = drawerOpen(key, true);
+    const id = `dw-${key}`;
+    const btn = el("button", { class: "dw-t", type: "button", "aria-expanded": open ? "true" : "false", "aria-controls": id, "data-k": `dw:${key}`, onclick: () => toggleDrawer(key, true) },
+      chev(open), el("span", { class: "sico", "aria-hidden": "true" }, icon(ic, 20)), el("span", { class: "dw-title", text: title }), sub ? el("span", { class: "dw-sub" }, sub) : null);
+    return el("section", { class: "dw" }, el("div", { class: "dw-head" }, el("h2", { class: "dw-h2" }, btn), aside),
+      open ? el("div", { class: "dw-body", id }, kids) : null);
+  }
+  function drawerRow(key, dflt, cls, head, kids) {
+    const open = drawerOpen(key, dflt);
+    const id = `dw-${key}`;
+    const btn = el("button", { class: "dw-r", type: "button", "aria-expanded": open ? "true" : "false", "aria-controls": id, "data-k": `dw:${key}`, onclick: () => toggleDrawer(key, dflt) }, chev(open), head);
+    return el("div", { class: `dr ${cls}` }, el("h3", { class: "dw-h3" }, btn), open ? el("div", { class: "dr-body", id }, kids) : null);
+  }
+  // A pill: a word and a shape, then a color that only repeats them.
+  const pill = (kind, sh, word) => el("span", { class: `pill pill-${kind}` }, shape(sh, 14), el("span", { text: word }));
+  const PILL_OF = { followed: "ok", missing: "miss", unknown: "unk", "not-applicable": "na" };
+  const TIE_PILL = { light: ["tl", "high", "Tied, light"], moderate: ["tm", "medium", "Tied, moderate"], heavy: ["th", "critical", "Tied, heavy"] };
+  const CAT_ICON = { tracing: "activity", evaluations: "tests", "prompt-management": "code", "keys-and-secrets": "key", "memory-and-state": "db", "human-approval": "approve", deployment: "server", sandboxes: "box", "tool-connections": "systems", "agent-to-agent": "agents", "identity-and-access": "key", packaging: "package" };
+  const CAT_SHORT = { tracing: "tracing", evaluations: "evaluations", "prompt-management": "prompt management", "keys-and-secrets": "keys and secrets", "memory-and-state": "memory", "human-approval": "approval steps", deployment: "deployment", sandboxes: "sandboxes", "tool-connections": "tool connections", "agent-to-agent": "agent-to-agent", "identity-and-access": "identity and access", packaging: "packaging" };
+  // How a row ties the agent. Tied: the vendor's own or partly open, and not
+  // kept in the agent's own memory; a plugin's tool part is tied to its tool.
+  // The weight is how hard it is to swap, as the row's own line says: settings
+  // or one file, light; a few files, moderate; five or more, or a runtime or a
+  // rewrite for each tool, heavy.
+  const isTied = (r) => !!r.plugin_part || (r.swap !== "in-process" && (r.level === "proprietary" || r.level === "mixed"));
+  const isNotTied = (r) => !isTied(r) && (r.level === "open-source" || r.level === "open-standard" || r.swap === "in-process");
+  const tieWeight = (r) => {
+    if (r.plugin_part) return "moderate";
+    if (["settings", "one-file"].includes(r.swap)) return "light";
+    if (["runtime", "tool"].includes(r.swap)) return "heavy";
+    return r.code_files >= 5 ? "heavy" : "moderate";
+  };
+  const gapsIn = (d) => Number(d?.counts?.gap) || 0;
+  // The coupling level, by a rule over what Inspect already has: the weight
+  // of each tie, the basics followed of the nine, and the gaps in Moving it.
+  //   High:     any tie is heavy, or every destination checked has a gap.
+  //   Low:      no tie, or only light ones, with two thirds of the basics
+  //             followed and no gap in any destination.
+  //   Moderate: everything else.
+  function couplingGrade(weights, g, dests) {
+    if (weights.includes("heavy") || (dests.length > 0 && dests.every((d) => gapsIn(d) > 0))) return "high";
+    const basicsOk = !g || !g.of || g.followed * 3 >= g.of * 2;
+    return weights.every((w) => w === "light") && basicsOk && !dests.some((d) => gapsIn(d) > 0) ? "low" : "moderate";
+  }
+  const COUPLING = { low: ["low", "Low"], moderate: ["medium", "Moderate"], high: ["high", "High"] };
+  // Where each destination stands, for the third reason: its bulk.
+  function destReason(d, name) {
+    const n = (k) => Number(d.counts?.[k]) || 0;
+    const swaps = n("exact") + n("close") + n("partial") + n("workaround");
+    if (n("gap")) return `gaps on ${name}`;
+    if (swaps && swaps >= n("not_known") + n("not_in_map")) return `runs on ${name} with swaps`;
+    if (n("not_known") + n("not_in_map")) return `not known on ${name}`;
+    return `runs on ${name} as it is`;
+  }
+  function drawCoupling(d, p) {
+    const plugin = pluginOf(d);
+    const tied = (p.uses ?? []).filter(isTied);
+    const m = movingOf();
+    const dests = m?.state === "done" && Array.isArray(m.assessment?.destinations) ? m.assessment.destinations : [];
+    const names = new Map((m?.destinations ?? []).map((x) => [one(x.platform), one(x.name)]));
+    const grade = couplingGrade(tied.map(tieWeight), p.guidance, dests);
+    const [gShape, gWord] = COUPLING[grade];
+    const reasons = [];
+    reasons.push(["chain", tied.length
+      ? `Tied to ${plugin ? "its tools" : "its vendor"} in ${plural(tied.length, "area")}: ${andList(tied.map((r) => `${CAT_SHORT[r.category] ?? one(r.title).toLowerCase()} (${tieWeight(r)})`))}`
+      : (p.uses ?? []).length ? `Not tied to ${plugin ? "its tools" : "its vendor"} in anything it uses` : "It uses none of the features the database lists"]);
+    if (p.guidance) reasons.push(["rules", `Follows ${num(p.guidance.followed)} of ${num(p.guidance.of)} portability basics`]);
+    if (m?.state === "running") reasons.push(["server", "Checking what moving it takes"]);
+    else if (dests.length) {
+      const bits = dests.map((x) => destReason(x, names.get(one(x.platform?.id)) || one(x.platform?.name) || one(x.platform?.id)));
+      reasons.push(["server", cap(bits.join("; "))]);
+    }
+    return el("section", { class: "couple", "aria-label": "Coupling level" },
+      el("div", { class: "cg" }, el("span", { class: "sico big", "aria-hidden": "true" }, icon("gauge", 28)),
+        el("div", {}, el("div", { class: "lab", text: "Coupling level" }), el("div", { class: "grade" }, shape(gShape, 22), el("span", { text: gWord })))),
+      el("div", { class: "meter", role: "img", "aria-label": `Coupling level: ${gWord.toLowerCase()}, on a scale of low, moderate, high` },
+        Object.entries(COUPLING).map(([k, [sh, w]]) => el("span", { class: k === grade ? "on" : "" }, shape(sh, 14), el("span", { text: w })))),
+      el("ul", { class: "why" }, reasons.map(([ic, t]) => el("li", {}, icon(ic, 20), el("span", { text: t })))));
+  }
+  // The guidance's basics, the answer first: how many it follows, then the
+  // basics grouped by where they stand.
   function drawGuidance(p) {
     const g = p.guidance;
     if (!g) return [];
     const prefs = hostPrefs();
-    const out = [el("div", { class: "guide-lead" },
-      el("p", { class: "v", text: `Follows ${num(g.followed)} of ${num(g.of)} basics` }),
-      prefs ? el("button", { class: "ref", type: "button", "data-k": "guidance", onclick: () => openPage("portability-guidance") }, "Portability guidance for builders") : null)];
-    const row = (x) => el("li", {}, mark(GUIDE[x.state] ?? GUIDE.unknown, x.state === "not-applicable"), el("span", { class: "t", text: one(x.title) }), el("span", { class: "says", text: one(x.says) }));
-    out.push(el("ul", { class: "marks" }, (g.basics ?? []).filter((x) => x.state !== "not-applicable").map(row)));
-    if ((g.extras ?? []).length) {
-      out.push(el("p", { class: "sub-h", text: "For what it also does" }));
-      out.push(el("ul", { class: "marks" }, g.extras.map(row)));
-    }
-    return out;
+    const row = (x) => { const [sh, w] = GUIDE[x.state] ?? GUIDE.unknown; return el("div", { class: "pr" }, pill(PILL_OF[x.state] ?? "unk", sh, w), el("b", { text: one(x.title) }), el("span", { class: "n", text: one(x.says) })); };
+    const basics = (g.basics ?? []).filter((x) => x.state !== "not-applicable");
+    const grp = (title, xs) => (xs.length ? el("div", { class: "grp" }, el("h3", { class: "grp-h", text: title }), xs.map(row)) : null);
+    return [section("basics", "rules", `Follows ${num(g.followed)} of ${num(g.of)} basics`, null, [
+      grp("Missing", basics.filter((x) => x.state === "missing")),
+      grp("Not known", basics.filter((x) => x.state !== "missing" && x.state !== "followed")),
+      grp("Followed", basics.filter((x) => x.state === "followed")),
+      grp("For what it also does", g.extras ?? [])],
+    prefs ? el("button", { class: "ref dw-aside", type: "button", "data-k": "guidance", onclick: () => openPage("portability-guidance") }, "Portability guidance for builders") : null)];
   }
   function drawMove(d, pending) {
     const p = d.portability;
     if (!p) return pending.has("move") ? [skLead(), skRows(4)] : [el("p", { class: "quiet", text: "This report has no reading of its platform." })];
-    const out = [...drawGuidance(p)];
+    return [drawCoupling(d, p), ...drawGuidance(p), ...drawTied(d, p), ...drawRunIn(p), ...drawMoving(), dbLine(p)];
+  }
+  function drawTied(d, p) {
     const b = p.built_on ?? {};
     const plugin = pluginOf(d);
     const main = (b.platforms ?? [])[0];
@@ -1735,52 +1914,50 @@ button { font: inherit; color: inherit; cursor: pointer; }
     const under = plugin
       ? [b.also_for?.length ? `Also packaged for ${andList(b.also_for.map(one))}` : null, (b.platforms ?? []).length ? `Its code also imports from ${andList(b.platforms.map((x) => `${one(x.vendor)}'s platform`))}` : null].filter(Boolean).join(" · ") || null
       : [fws.length ? andList(fws) : null, one(b.language) || null, (b.platforms ?? []).length > 1 ? `also ${andList(b.platforms.slice(1).map((x) => `${one(x.vendor)}'s platform`))}` : null].filter(Boolean).join(" · ");
-    out.push(el("h2", { text: "How tied it is" }));
-    out.push(el("div", { class: "move-lead" },
-      systemIcon(plugin ? (plugin.tools?.[0] ?? name) : one(main?.vendor) || name),
-      el("div", {}, el("span", { class: "k", text: plugin ? "Runs in" : "Built on" }), el("p", { class: "v", text: name }), under ? el("p", { class: "under", text: under }) : null)));
     // A row whose use is kept in the agent's own memory ties it to nothing.
     const ties = (p.uses ?? []).filter((r) => !r.plugin_part && r.swap !== "in-process" && (r.level === "proprietary" || r.level === "mixed"));
     const toolTies = (p.uses ?? []).filter((r) => r.plugin_part);
     // 0.7.2: each item of the list on one line, with its comma.
-    const tiedIn = (lead, xs) => el("p", { class: "ties" }, lead, ...listParts(xs.map((r) => r.title.toLowerCase())), ".");
-    out.push(plugin
-      ? (toolTies.length ? tiedIn("Tied to its tools in ", toolTies) : el("p", { class: "ties", text: "Nothing it uses ties it to its tools." }))
-      : ties.length ? tiedIn("Tied to its vendor in ", ties) : el("p", { class: "ties", text: (p.uses ?? []).length ? "Nothing it uses ties it to its vendor." : "It uses none of the features the database lists." }));
-    if ((p.uses ?? []).length) {
-      // One line a row: how open, the capability (its words behind its
-      // name), and how hard it is to swap.
-      out.push(el("ul", { class: "tie-list" }, p.uses.map((r) => el("li", {},
-        factBadge(r.plugin_part ? ["high", "Its tool's own"] : OPEN[r.level] ?? OPEN.unknown),
-        el("button", { class: "ref tie-name", type: "button", "data-k": `tie:${r.category}`, onclick: (e) => openViewer(tieCell(p, r), e.currentTarget) }, r.title),
-        el("span", { class: "tie-swap", text: rowSwap(r) })))));
-    }
-    out.push(...drawRunIn(p));
-    out.push(...drawMoving());
-    out.push(dbLine(p));
-    return out;
+    const tiedIn = (lead, xs) => [lead, ...listParts(xs.map((r) => r.title.toLowerCase())), "."];
+    const sub = plugin
+      ? (toolTies.length ? tiedIn("Tied to its tools in ", toolTies) : "Nothing it uses ties it to its tools.")
+      : ties.length ? tiedIn("Tied to its vendor in ", ties) : (p.uses ?? []).length ? "Nothing it uses ties it to its vendor." : "It uses none of the features the database lists.";
+    const lead = el("div", { class: "move-lead" },
+      systemIcon(plugin ? (plugin.tools?.[0] ?? name) : one(main?.vendor) || name),
+      el("div", {}, el("span", { class: "k", text: plugin ? "Runs in" : "Built on" }), el("p", { class: "v", text: name }), under ? el("p", { class: "under", text: under }) : null));
+    // One line a row: whether it is tied (a word and a shape), the capability
+    // (its words behind its name), how hard it is to swap and how open it is.
+    const row = (r) => {
+      const tied = isTied(r);
+      const badge = tied ? pill(...TIE_PILL[tieWeight(r)]) : isNotTied(r) ? pill("nt", "yes", "Not tied") : pill("unk", "ask", "Not known");
+      const open = r.plugin_part ? "Its tool's own" : (OPEN[r.level] ?? OPEN.unknown)[1];
+      return el("div", { class: "pr" }, badge,
+        el("button", { class: "ref tie-name ia", type: "button", "data-k": `tie:${r.category}`, onclick: (e) => openViewer(tieCell(p, r), e.currentTarget) }, icon(CAT_ICON[r.category] ?? "box", 18), el("span", { text: r.title })),
+        el("span", { class: "n tie-what" }, el("span", { class: "tie-swap", text: rowSwap(r) }), el("span", { class: "tie-open", text: open })));
+    };
+    const uses = p.uses ?? [];
+    const grp = (title, xs) => (xs.length ? el("div", { class: "grp" }, el("h3", { class: "grp-h", text: title }), xs.map(row)) : null);
+    return [section("tied", "chain", "How tied it is", sub, [lead,
+      grp("Tied to the vendor", uses.filter(isTied)),
+      grp("Not tied", uses.filter(isNotTied)),
+      grp("Not known", uses.filter((r) => !isTied(r) && !isNotTied(r)))])];
   }
   // Run it in: one card for each preferred harness, in the order picked.
   function drawRunIn(p) {
-    const out = [el("h2", { text: "Run it in" })];
     const all = p.harnesses;
-    if (!Array.isArray(all)) {
-      out.push(el("p", { class: "quiet", text: "Run Inspect again to see where it runs." }));
-      return out;
-    }
+    const box = (sub, kids) => [section("runin", "server", "Run it in", sub, kids)];
+    if (!Array.isArray(all)) return box(null, [el("p", { class: "quiet", text: "Run Inspect again to see where it runs." })]);
     const prefs = hostPrefs();
     if (prefs && !prefs.length) {
-      out.push(el("div", { class: "pick" }, el("p", { text: "Your organization hasn't picked its harnesses yet." }),
-        el("button", { class: "btn", type: "button", "data-k": "pick-harnesses", onclick: () => openPage("preferred-harnesses") }, "Pick your harnesses")));
-      return out;
+      return box(null, [el("div", { class: "pick" }, el("p", { text: "Your organization hasn't picked its harnesses yet." }),
+        el("button", { class: "btn", type: "button", "data-k": "pick-harnesses", onclick: () => openPage("preferred-harnesses") }, "Pick your harnesses"))]);
     }
     const shown = prefs ? prefs.map((id) => all.find((h) => h.harness === id)).filter(Boolean) : all.filter((h) => h.kind === "harness");
-    // 0.7.1: the same work in every card is said once, above them.
+    // 0.7.1: the same work in every card is said once, above them: in 0.10.0, in the drawer's header.
     const same = shown.length > 1 && shown.every((h) => one(h.takes) === one(shown[0].takes)) ? one(shown[0].takes) : null;
-    if (same) out.push(el("p", { class: "takes-all", text: `In each: ${same.charAt(0).toLowerCase()}${same.slice(1).replace(/[.]$/, "")}.` }));
-    out.push(el("div", { class: "runs" }, shown.map((h) => drawRun(p, h, !!same))));
-    if (prefs) out.push(el("p", { class: "change" }, el("button", { class: "ref", type: "button", "data-k": "change-harnesses", onclick: () => openPage("preferred-harnesses") }, "Change your harnesses")));
-    return out;
+    return box(same ? `In each: ${same.charAt(0).toLowerCase()}${same.slice(1).replace(/[.]$/, "")}.` : null, [
+      el("div", { class: "runs" }, shown.map((h) => drawRun(p, h, !!same))),
+      prefs ? el("p", { class: "change" }, el("button", { class: "ref", type: "button", "data-k": "change-harnesses", onclick: () => openPage("preferred-harnesses") }, "Change your harnesses")) : null]);
   }
   function drawRun(p, h, saidAbove = false) {
     const lines = [...(h.lines ?? [])].sort((a, z) => RUN_ORDER.indexOf(a.state) - RUN_ORDER.indexOf(z.state));
@@ -1850,7 +2027,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
     }
     return [...seen.values()];
   }
-  function moveItem(it, key) {
+  // One feature's lines, opened: what it becomes, what differs, what it takes,
+  // why, and the add-ons that could fill it.
+  function moveBody(it, key) {
     const a = it.a;
     const rows = [];
     if (["native", "standard", "addon"].includes(key)) rows.push(["Becomes", becomes(a)]);
@@ -1863,70 +2042,57 @@ button { font: inherit; color: inherit; cursor: pointer; }
     const all = (it.r?.addon_options ?? []).filter((o) => one(o.name));
     // An add-on answer's first option is the answer itself, said once.
     const opts = key === "addon" ? all.slice(1) : all;
-    return el("li", { class: "mv-item" },
-      el("p", { class: "mv-name" }, el("span", { text: it.name }),
-        a && GRADE[a.grade] && ["native", "standard", "addon"].includes(key) ? mark(GRADE[a.grade]) : null,
-        it.count > 1 ? el("span", { class: "n", text: `${num(it.count)} parts` }) : null),
+    return el("div", { class: "mv-item" },
       rows.length ? el("dl", { class: "mv-dl" }, rows.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])) : null,
       opts.length ? el("div", { class: "mv-addons" }, el("p", { class: "mv-sub", text: key === "addon" ? "Other add-ons" : "Add-ons that could fill it" }),
         el("ul", {}, opts.map((o) => el("li", {}, el("span", { class: "mv-an", text: `${one(o.name)}${one(o.vendor) ? `, ${one(o.vendor)}` : ""}` }),
           GRADE[o.grade] ? mark(GRADE[o.grade]) : null, one(o.takes) ? el("span", { class: "mv-at", text: ` ${plainWords(o.takes)}` }) : null)))) : null);
   }
-  function drawDest(d, names) {
-    const name = names.get(one(d.platform?.id)) || one(d.platform?.name) || one(d.platform?.id);
-    const key = `mv:${one(d.platform?.id)}`;
-    const open = state.open.has(key);
-    const detailId = `d-${key}`;
+  // A feature's grade: how close the target's answer is; or that it is not known, not in the map, or a gap.
+  const FEATURE_GRADE = { not_known: ["ask", "Not known"], not_in_map: ["unrated", "Not in the map"], gap: ["no", "Gap"] };
+  function featureDrawer(destId, it, g, ii, dflt) {
+    const grade = FEATURE_GRADE[g.k] ?? (it.a && GRADE[it.a.grade]) ?? ["unrated", "Not graded"];
+    const line = ["native", "standard", "addon"].includes(g.k) ? `${g.title} · ${plural(it.count, "part")}` : plural(it.count, "part");
+    return drawerRow(`mvf:${destId}:${g.k}:${ii}`, dflt, "dr-feature",
+      [mark(grade), el("b", { class: "dw-name", text: it.name }), el("span", { class: "dw-line", text: line })], moveBody(it, g.k));
+  }
+  function drawDest(d, names, idx) {
+    const id = one(d.platform?.id);
+    const name = names.get(id) || one(d.platform?.name) || id;
     const parts = (d.parts ?? []).filter((p) => p.status && p.status !== "as_is");
-    const li = el("li", { class: "row" },
-      el("button", { class: "toggle", type: "button", "aria-expanded": open ? "true" : "false", "aria-controls": detailId, "data-k": key, onclick: () => toggleOpen(key) },
-        el("span", { class: "chev", "aria-hidden": "true", text: open ? "▾" : "▸" }),
-        systemIcon(name),
-        el("span", { class: "tt" }, el("span", { class: "name", text: name }), el("span", { class: "under", text: movingLine(d.counts) })),
-        el("span", { class: "side" }, mark(destState(d.counts)))));
-    if (open) {
-      const groups = MOVE_GROUPS.map(([k, title]) => { const mine = parts.filter((p) => groupOf(p).key === k); return { k, title, n: mine.length, items: groupItems(mine, k) }; }).filter((g) => g.n);
-      li.append(el("div", { class: "detail mv-detail", id: detailId },
-        one(d.summary) ? el("p", { class: "mv-summary", text: one(d.summary) }) : null,
-        groups.length ? groups.map((g) => el("section", { class: "mv-group" },
+    const groups = MOVE_GROUPS.map(([k, title]) => { const mine = parts.filter((p) => groupOf(p).key === k); return { k, title, n: mine.length, items: groupItems(mine, k) }; }).filter((g) => g.n);
+    return drawerRow(`mv:${id}`, idx === 0, "dr-dest",
+      [mark(destState(d.counts)), el("b", { class: "dw-name", text: name }), el("span", { class: "dw-line", text: movingLine(d.counts) })],
+      [one(d.summary) ? el("p", { class: "mv-summary", text: one(d.summary) }) : null,
+        groups.length ? groups.map((g, gi) => el("section", { class: "mv-group" },
           el("h4", {}, g.title, el("span", { class: "n", text: ` ${plural(g.n, "part")}` })),
-          el("ul", { class: "mv-items" }, g.items.map((it) => moveItem(it, g.k))))) : el("p", { class: "quiet", text: "Nothing to swap: every part moves as it is." })));
-    }
-    return li;
+          g.items.map((it, ii) => featureDrawer(id, it, g, ii, idx === 0 && gi === 0 && ii === 0)))) : el("p", { class: "quiet", text: "Nothing to swap: every part moves as it is." })]);
   }
   function drawMoving() {
     const m = movingOf();
     // A host that says nothing of it gets no section.
     if (!m) return [];
-    const out = [el("h2", { text: "Moving it" })];
+    const box = (sub, kids) => [section("moving", "truck", "Moving it", sub, kids)];
     const prefs = hostPrefs();
     if (prefs && !prefs.length) {
-      out.push(el("p", { class: "pick-line" }, "No harnesses picked yet, so there is nothing to check. ",
-        el("button", { class: "ref", type: "button", "data-k": "pick-harnesses-moving", onclick: () => openPage("preferred-harnesses") }, "Pick your harnesses")));
-      return out;
+      return box(null, [el("p", { class: "pick-line" }, "No harnesses picked yet, so there is nothing to check. ",
+        el("button", { class: "ref", type: "button", "data-k": "pick-harnesses-moving", onclick: () => openPage("preferred-harnesses") }, "Pick your harnesses"))]);
     }
     const not = (m.not_assessed ?? []).map((x) => one(x.name)).filter(Boolean);
     const notLine = not.length ? el("p", { class: "quiet", text: `Not assessed: ${andList(not)}. AgentMesh's comparison doesn't cover ${not.length === 1 ? "it" : "them"} yet.` }) : null;
     if (m.state === "running") {
       const dests = (m.destinations ?? []).map((x) => one(x.name)).filter(Boolean);
-      out.push(el("div", { class: "status mv-status", role: "status" }, el("span", { class: "spin", "aria-hidden": "true" }), el("p", { class: "now", text: `Checking what moving it takes${dests.length ? ` to ${andList(dests)}` : ""}` })));
-      out.push(skRows((m.destinations ?? []).length || 2, true));
-      if (notLine) out.push(notLine);
-      return out;
+      return box(null, [el("div", { class: "status mv-status", role: "status" }, el("span", { class: "spin", "aria-hidden": "true" }), el("p", { class: "now", text: `Checking what moving it takes${dests.length ? ` to ${andList(dests)}` : ""}` })),
+        skRows((m.destinations ?? []).length || 2, true), notLine]);
     }
-    if (m.state === "failed") {
-      out.push(el("p", { class: "mv-failed" }, shape("no", 14), el("span", { text: " Couldn't check what moving it takes. Run Inspect again to try once more." })));
-      return out;
-    }
-    if (m.state === "none") {
-      out.push(el("p", { class: "quiet", text: not.length && !(m.destinations ?? []).length ? `AgentMesh's comparison doesn't cover ${andList(not)} yet.` : "Moving it hasn't been checked for this report." }));
-      return out;
-    }
+    if (m.state === "failed") return box(null, [el("p", { class: "mv-failed" }, shape("no", 14), el("span", { text: " Couldn't check what moving it takes. Run Inspect again to try once more." }))]);
+    if (m.state === "none") return box(null, [el("p", { class: "quiet", text: not.length && !(m.destinations ?? []).length ? `AgentMesh's comparison doesn't cover ${andList(not)} yet.` : "Moving it hasn't been checked for this report." })]);
     const dests = Array.isArray(m.assessment?.destinations) ? m.assessment.destinations : [];
-    if (!dests.length) { out.push(el("p", { class: "quiet", text: "Moving it hasn't been checked for this report." })); return out; }
-    out.push(el("ul", { class: "rows moving" }, dests.map((d) => drawDest(d, new Map((m.destinations ?? []).map((x) => [one(x.platform), one(x.name)]))))));
-    if (notLine) out.push(notLine);
-    return out;
+    if (!dests.length) return box(null, [el("p", { class: "quiet", text: "Moving it hasn't been checked for this report." })]);
+    const withGaps = dests.filter((x) => gapsIn(x) > 0).length;
+    const sub = `${dests.length === 1 ? "1 harness" : `${dests.length} of your harnesses`} · ${withGaps ? `gaps in ${withGaps}` : "no gaps"}`;
+    const names = new Map((m.destinations ?? []).map((x) => [one(x.platform), one(x.name)]));
+    return box(sub, [dests.map((d, i) => drawDest(d, names, i)), notLine]);
   }
   // A row's one line: how hard it is to swap, or why there is nothing to swap.
   function rowSwap(r) {

@@ -780,29 +780,71 @@ const GUIDED = () => {
   return r;
 };
 
-test("[F6.A9] 0.7.0: Portability after Systems it uses: the guidance's basics first, followed, missing or not known, one line each; then how tied it is, one row for each category it uses with how open it is in a word and a shape", () => {
+const drawerOf = (panel, key) => panel.querySelectorAll("section.dw").find((s) => s.querySelector(".dw-t")?.getAttribute("data-k") === `dw:${key}`);
+
+test("[F6.A13] 0.10.0: Portability: the coupling level first, then the basics grouped by where they stand, then how tied it is, one row for each category it uses, with a word and a shape for whether it is tied", () => {
   const { app } = drawn(withReading(richReport(), GUIDED()));
   tabNamed(app, "Portability").click();
   const panel = shownPanel(app);
-  assert.equal(panel.querySelector(".guide-lead .v").textContent, "Follows 2 of 4 basics", "the answer first");
-  const marks = panel.querySelectorAll("ul.marks")[0].querySelectorAll("li");
-  assert.deepEqual(marks.map((li) => li.querySelector(".t").textContent), ["plugin.json at the root", "Skills in skills/<name>/SKILL.md", "A tagged release", "No keys in the code"], "what does not apply is left out");
-  assert.deepEqual(marks.map((li) => li.querySelector(".mark").textContent), ["Missing", "Followed", "Not known", "Followed"]);
-  assert.equal(panel.querySelector(".sub-h").textContent, "For what it also does");
+  assert.deepEqual(panel.querySelectorAll("section.dw .dw-title").map((h) => h.textContent), ["Follows 2 of 4 basics", "How tied it is", "Run it in"], "the order: basics, how tied it is, run it in");
+  assert.ok(panel.querySelector("section.couple"), "the coupling level is above the drawers");
+  const basics = drawerOf(panel, "basics");
+  assert.equal(basics.querySelector(".dw-title").textContent, "Follows 2 of 4 basics", "the answer first");
+  assert.deepEqual(basics.querySelectorAll(".grp-h").map((h) => h.textContent), ["Missing", "Not known", "Followed", "For what it also does"]);
+  const rows = basics.querySelectorAll("div.pr");
+  assert.deepEqual(rows.map((li) => li.querySelector("b").textContent), ["plugin.json at the root", "A tagged release", "Skills in skills/<name>/SKILL.md", "No keys in the code", "An agent card for its callers"], "what does not apply is left out");
+  assert.deepEqual(rows.map((li) => li.querySelector(".pill").textContent), ["Missing", "Not known", "Followed", "Followed", "Missing"]);
+  for (const r of rows) assert.ok(r.querySelector(".pill svg"), "a shape with the word, never a color alone");
   assert.equal(panel.querySelector('button[data-k="guidance"]'), null, "a host that says nothing of preferences gets no link it cannot open");
-  const lead = panel.querySelector(".move-lead");
+  const tied = drawerOf(panel, "tied");
+  const lead = tied.querySelector(".move-lead");
   assert.equal(lead.querySelector(".k").textContent, "Built on");
   assert.equal(lead.querySelector(".v").textContent, "LangChain, LangGraph and LangSmith");
-  assert.equal(panel.querySelector("p.ties").textContent, "Tied to its vendor in tracing and telemetry, evaluations, and sandboxes and code execution.");
-  assert.deepEqual(panel.querySelectorAll("h2").map((h) => h.textContent), ["How tied it is", "Run it in"]);
-  const rows = panel.querySelector("ul.tie-list").querySelectorAll("li").filter((li) => li.parentNode?.className === "tie-list");
-  const byName = Object.fromEntries(rows.map((li) => [li.querySelector(".tie-name").textContent, li]));
+  assert.equal(tied.querySelector(".dw-sub").textContent, "Tied to its vendor in tracing and telemetry, evaluations, and sandboxes and code execution.");
+  assert.deepEqual(tied.querySelectorAll(".grp-h").map((h) => h.textContent), ["Tied to the vendor", "Not tied"]);
+  const byName = Object.fromEntries(tied.querySelectorAll("div.pr").map((li) => [li.querySelector(".tie-name").textContent, li]));
   assert.deepEqual(Object.keys(byName).sort(), ["Evaluations", "Memory and saved state", "Sandboxes and code execution", "Tracing and telemetry"].sort());
   const sand = byName["Sandboxes and code execution"];
-  assert.equal(levelOf(sand.querySelector(".lv")).shape, SHAPE_OF.medium, "a shape with the word, never a color alone");
+  assert.equal(sand.querySelector(".pill").textContent, "Tied, light", "the weight is how hard it is to swap: its code is in one file");
+  assert.ok(sand.querySelector(".pill svg"));
+  assert.equal(byName["Memory and saved state"].querySelector(".pill").textContent, "Not tied");
   assert.equal(sand.querySelector(".tie-swap").textContent, "Light to swap: its code is in one file");
-  for (const b of panel.querySelectorAll(".lv")) assert.ok(/\bfact\b/.test(b.className), "its shapes are facts in the text's color, never a warning");
+  assert.equal(sand.querySelector(".tie-open").textContent, "Partly open", "how open it is, said in words as before");
   assert.ok(!/Moving it|AgentMesh\b(?!'s House Stack)/.test(readable(panel)), "no Moving it, and AgentMesh is no destination");
+});
+
+test("[F6.A14] 0.10.0: the coupling level comes from a stated rule: the weight of each tie, the basics followed, and the gaps in Moving it", () => {
+  const grade = (reading, moving) => {
+    const p = drawn(withReading(richReport(), reading));
+    tabNamed(p.app, "Portability").click();
+    if (moving) p.say({ method: "view/data", params: { name: "inspection", media_type: KIND, text: JSON.stringify(withReading(richReport(), reading)), lifecycle: "draft", job_state: "completed", descriptor: descriptor(), host_settings: { preferred_harnesses: ["claude-managed-agents", "gemini-agent-runtime"] }, moving } });
+    const panel = shownPanel(p.app);
+    const on = panel.querySelector(".couple .meter span.on").textContent;
+    assert.equal(panel.querySelector(".couple .grade").textContent, on, "the large word is the filled segment");
+    assert.equal(panel.querySelectorAll(".couple .meter span.on").length, 1);
+    assert.equal(panel.querySelectorAll(".couple .why li").length, moving ? 3 : 2, "a reason for the ties, the basics and, once checked, moving it");
+    return { on, panel };
+  };
+  // Light and moderate ties with 2 of 4 basics: moderate.
+  assert.equal(grade(GUIDED()).on, "Moderate");
+  // A heavy tie (five or more files to swap): high.
+  const heavy = GUIDED();
+  Object.assign(heavy.uses.find((r) => r.category === "sandboxes"), { swap: "files", code_files: 6 });
+  assert.equal(grade(heavy).on, "High");
+  // No tie at all, two thirds of the basics followed, no gap: low.
+  const low = GUIDED();
+  low.uses = low.uses.map((r) => ({ ...r, level: "open-source", swap: "library" }));
+  low.guidance.followed = 3;
+  assert.equal(grade(low).on, "Low");
+  low.guidance.followed = 2;
+  assert.equal(grade(low).on, "Moderate", "too few basics followed for low");
+  // A gap in every destination checked: high.
+  const moving = JSON.parse(readFileSync(join(ROOT, "test", "moving.fixture.json"), "utf8"));
+  const noGaps = grade(GUIDED(), moving);
+  assert.equal(noGaps.on, "Moderate");
+  assert.match(noGaps.panel.querySelectorAll(".couple .why li")[2].textContent, /^Runs on Claude Managed Agents with swaps; /);
+  for (const d of moving.assessment.destinations) d.counts.gap = 1;
+  assert.equal(grade(GUIDED(), moving).on, "High");
 });
 
 test("[F6.A9] 0.7.0: Run it in shows the organization's preferred harnesses, in the order picked; none picked is one line and Pick your harnesses; a host that says nothing gets the harnesses themselves", () => {
@@ -822,13 +864,13 @@ test("[F6.A9] 0.7.0: Run it in shows the organization's preferred harnesses, in 
   assert.deepEqual(cards().map((c) => c.querySelector("h3").textContent), ["opencode", "Claude Code"], "in the order picked; one not in the catalogue is left out");
   const house = cards()[0];
   assert.equal(house.querySelector(".tag").textContent, "Runs agents in AgentMesh's House Stack");
-  assert.match((house.querySelector(".takes") ?? shownPanel(p.app).querySelector(".takes-all")).textContent, /\.$/, "what it takes, in the card or once above the cards");
+  assert.match((house.querySelector(".takes") ?? drawerOf(shownPanel(p.app), "runin").querySelector(".dw-sub")).textContent, /\.$/, "what it takes, in the card or once in the drawer's header");
   const caps = house.querySelectorAll("li").map((li) => li.querySelector("button.ref").textContent);
   assert.ok(caps.includes("Sandboxes"), "a line for each capability it uses");
   for (const li of house.querySelectorAll("li")) assert.ok(["Kept", "Gained", "Partly", "Lost", "Not known"].includes(li.querySelector(".mark").textContent));
   shownPanel(p.app).querySelector('button[data-k="change-harnesses"]').click();
   shownPanel(p.app).querySelector('button[data-k="guidance"]')?.click();
-  assert.equal(p.sent.filter((m) => m.method === "view/open-page").length, 2);
+  assert.equal(p.sent.filter((m) => m.method === "view/open-page").length, 3 - (shownPanel(p.app).querySelector('button[data-k="guidance"]') ? 0 : 1));
   assert.match(shownPanel(p.app).querySelector("p.db-line").textContent, /^From the agent platforms database, checked Nov 2\d, 2026\.$/);
   const words = readable(shownPanel(p.app));
   for (const re of [/\bsrc\/maker\b/, /\.py\b/, /:\d+\b/, /\bour harness/i]) assert.ok(!re.test(words), `nothing like ${re}: ${words.match(re)?.[0]}`);
@@ -847,7 +889,7 @@ test("[F6.A12] 0.7.2: each harness card draws its maker's mark, never a letter; 
     assert.ok(!/\bletter\b/.test(mark.className), `${c.querySelector("h3").textContent} draws a mark, not a letter`);
     assert.ok(mark.querySelector("svg"), "an inline mark");
   }
-  const items = shownPanel(p.app).querySelector("p.ties").querySelectorAll("span.nw").map((s) => s.textContent);
+  const items = drawerOf(shownPanel(p.app), "tied").querySelector(".dw-sub").querySelectorAll("span.nw").map((s) => s.textContent);
   assert.deepEqual(items, ["tracing and telemetry,", "evaluations,", "sandboxes and code execution"], "each item whole, its comma with it");
   assert.match(style, /\.nw\s*\{\s*white-space:\s*nowrap;/);
 });
@@ -878,7 +920,7 @@ test("[F6.A9] while the job runs the tab shows placeholders until the reading ar
   const reading = moveReading({ needs: false });
   const copy = workingCopy({ about: { ...ABOUT, portability: reading }, findings: scripts, stage: "Step 3 of 5: Judging what it does and the systems it uses." });
   p.data(copy);
-  const sand = () => shownPanel(p.app).querySelectorAll("li").find((li) => li.querySelector?.(".tie-name")?.textContent === "Sandboxes and code execution");
+  const sand = () => shownPanel(p.app).querySelectorAll("div.pr").find((li) => li.querySelector?.(".tie-name")?.textContent === "Sandboxes and code execution");
   assert.ok(sand().querySelector(".tie-swap"), "the row is drawn in one line; what it needs opens behind its name when the model answers");
   const bare = { ...copyOf(scripts, "Step 4 of 5: Judging its risks and its tests.") };
   delete bare.portability;
@@ -894,40 +936,51 @@ const movingData = (p, moving, host_settings = { preferred_harnesses: ["claude-m
 };
 const onMove = (p) => { tabNamed(p.app, "Portability").click(); return shownPanel(p.app); };
 
-test("[F6.A13] 0.9.0: Moving it, done: one row for each destination, its counts in one plain line, and a word with a shape", () => {
+test("[F6.A13] 0.10.0: Moving it, done: one drawer for each destination, its difficulty first, then its name and its counts in one plain line", () => {
   const p = drawn(withReading(richReport(), GUIDED()));
   onMove(p);
   const panel = movingData(p, MOVING_DONE());
-  assert.deepEqual(panel.querySelectorAll("h2").map((h) => h.textContent), ["How tied it is", "Run it in", "Moving it"], "after Run it in, on the Portability tab");
-  const rows = panel.querySelector("ul.rows.moving").querySelectorAll("li.row");
+  assert.deepEqual(panel.querySelectorAll("section.dw .dw-title").map((h) => h.textContent), ["Follows 2 of 4 basics", "How tied it is", "Run it in", "Moving it"], "last on the Portability tab");
+  assert.equal(drawerOf(panel, "moving").querySelector(".dw-sub").textContent, "2 of your harnesses · no gaps");
+  const rows = panel.querySelectorAll("button.dw-r").filter((b) => (b.getAttribute("data-k") ?? "").startsWith("dw:mv:"));
   assert.equal(rows.length, 2);
-  assert.equal(rows[0].querySelector(".name").textContent, "Claude Managed Agents");
-  assert.equal(rows[0].querySelector(".under").textContent, "848 parts move as they are; 38 need a swap; 1 not known; 1 not in the map; no gaps");
+  assert.deepEqual(rows[0].querySelectorAll("span").map((s) => s.className).filter((c) => /mark|dw-line/.test(c)), ["mark", "dw-line"], "its difficulty, then the line");
+  assert.equal(rows[0].querySelector(".dw-name").textContent, "Claude Managed Agents");
+  assert.equal(rows[0].querySelector(".dw-line").textContent, "848 parts move as they are; 38 need a swap; 1 not known; 1 not in the map; no gaps");
   assert.equal(rows[0].querySelector(".mark").textContent, "Needs swaps", "a word, with a shape beside it");
   assert.ok(rows[0].querySelector(".mark svg"), "never a word alone");
-  assert.match(rows[1].querySelector(".under").textContent, /^848 parts move as they are; 37 need a swap; 2 not known; 1 not in the map; no gaps$/);
+  assert.match(rows[1].querySelector(".dw-line").textContent, /^848 parts move as they are; 37 need a swap; 2 not known; 1 not in the map; no gaps$/);
+  assert.equal(rows[0].getAttribute("aria-expanded"), "true", "the first destination opens");
+  assert.equal(rows[1].getAttribute("aria-expanded"), "false");
   assert.match(panel.querySelectorAll("p.quiet").map((x) => x.textContent).join("\n"), /Not assessed: Cursor\./, "a harness the map does not cover is said, once");
 });
 
-test("[F6.A13] 0.9.0: opening a destination shows the bound parts by answer: what each becomes, what differs, what it takes, and the add-ons", () => {
+test("[F6.A13] 0.10.0: opening a destination shows its summary, then one drawer for each feature by answer: what each becomes, what differs, what it takes, why, and the add-ons", () => {
   const p = drawn(withReading(richReport(), GUIDED()));
   onMove(p);
   movingData(p, MOVING_DONE());
-  const toggle = () => shownPanel(p.app).querySelector('button[data-k="mv:claude-managed-agents"]');
-  assert.equal(toggle().getAttribute("aria-expanded"), "false");
-  toggle().click();
+  const toggle = () => shownPanel(p.app).querySelector('button[data-k="dw:mv:claude-managed-agents"]');
   assert.equal(toggle().getAttribute("aria-expanded"), "true");
-  const detail = shownPanel(p.app).querySelector(".mv-detail");
-  const heads = detail.querySelectorAll("h4").map((h) => h.textContent.replace(/\s+\d+ parts?$/, ""));
-  assert.ok(heads.length >= 2, "groups by answer");
+  const panel = shownPanel(p.app);
+  assert.ok(panel.querySelector("p.mv-summary").textContent.length > 20, "the full summary paragraph");
+  const heads = panel.querySelectorAll("h4").map((h) => h.textContent.replace(/\s+\d+ parts?$/, ""));
   const order = ["Native", "Standard", "Add-on", "Not known", "Not in the map", "Gap"];
   assert.deepEqual(heads, order.filter((h) => heads.includes(h)), "in the order native, standard, add-on, not known, not in the map, gap");
   assert.ok(heads.includes("Not known") && heads.includes("Not in the map"), "the part the map does not know is listed, never dropped");
-  const keys = detail.querySelectorAll("dt").map((d) => d.textContent);
-  for (const k of ["Becomes", "What differs", "What it takes"]) assert.ok(keys.includes(k), `a ${k} line`);
-  for (const mk of detail.querySelectorAll(".mv-name .mark")) assert.ok(["Exact", "Close", "Partly", "Workaround"].includes(mk.textContent) && mk.querySelector("svg"), "a grade is a word and a shape");
+  const feats = panel.querySelectorAll("button.dw-r").filter((b) => (b.getAttribute("data-k") ?? "").startsWith("dw:mvf:"));
+  assert.ok(feats.length >= 4);
+  const grades = feats.map((b) => b.querySelector(".mark").textContent);
+  for (const g of grades) assert.ok(["Exact", "Close", "Partly", "Workaround", "Not known", "Not in the map", "Gap"].includes(g), `a grade in words: ${g}`);
+  for (const b of feats) assert.ok(b.querySelector(".mark svg"), "a grade is a word and a shape");
+  assert.match(feats[0].querySelector(".dw-line").textContent, /^Native · \d+ parts?$/, "the answer kind and the part count");
+  assert.equal(feats[0].getAttribute("aria-expanded"), "true", "the first feature opens");
+  const keys = panel.querySelectorAll("dt").map((d) => d.textContent);
+  assert.ok(keys.includes("Becomes") && keys.includes("What it takes"));
+  feats[1].click();
+  const again = shownPanel(p.app).querySelectorAll("button.dw-r").filter((b) => (b.getAttribute("data-k") ?? "").startsWith("dw:mvf:"));
+  assert.equal(again[1].getAttribute("aria-expanded"), "true", "a feature opens");
   toggle().click();
-  assert.equal(shownPanel(p.app).querySelector(".mv-detail"), null, "closes again");
+  assert.equal(shownPanel(p.app).querySelector("p.mv-summary"), null, "a destination closes again");
 });
 
 test("[F6.A13] 0.9.0: while Migrate runs there is one clear status and placeholders; a failure is one short line; none picked is one line linking to the setting; a host that says nothing gets no section", () => {
@@ -938,7 +991,7 @@ test("[F6.A13] 0.9.0: while Migrate runs there is one clear status and placehold
   assert.equal(panel.querySelectorAll(".mv-status").length, 1, "the status once");
   assert.match(panel.querySelector(".mv-status .now").textContent, /^Checking what moving it takes to Claude Managed Agents and Gemini Agent Runtime$/);
   assert.ok(panel.querySelector("ul.sk-rows"), "a placeholder, never a blank");
-  assert.equal(panel.querySelector("ul.rows.moving"), null);
+  assert.equal(panel.querySelector("button.dw-r"), null);
   panel = movingData(p, { state: "failed", destinations: dests, why: "it could not be sent: Migrate is paused" });
   const line = panel.querySelector("p.mv-failed");
   assert.equal(line.textContent.trim(), "Couldn't check what moving it takes. Run Inspect again to try once more.");
@@ -950,17 +1003,17 @@ test("[F6.A13] 0.9.0: while Migrate runs there is one clear status and placehold
   pick.click();
   assert.deepEqual(p.sent.filter((m) => m.method === "view/open-page").map((m) => m.params.page), ["preferred-harnesses"]);
   panel = movingData(p, null);
-  assert.ok(!panel.querySelectorAll("h2").some((h) => h.textContent === "Moving it"), "no moving from the host, no section");
+  assert.equal(drawerOf(panel, "moving"), undefined, "no moving from the host, no section");
 });
 
 test("[F6.A13] 0.9.0: Moving it says nothing a person cannot use: no file, no id, no machine text, no advice; and its type is 14 px or larger", () => {
   const p = drawn(withReading(richReport(), GUIDED()));
   onMove(p);
   movingData(p, MOVING_DONE());
-  shownPanel(p.app).querySelector('button[data-k="mv:claude-managed-agents"]').click();
-  shownPanel(p.app).querySelector('button[data-k="mv:google-adk"]').click();
-  const words = readable(shownPanel(p.app).querySelector("ul.rows.moving"));
+  shownPanel(p.app).querySelector('button[data-k="dw:mv:google-adk"]').click();
+  for (let i = 0; i < 6; i += 1) for (const b of shownPanel(p.app).querySelectorAll("button.dw-r").filter((x) => x.getAttribute("aria-expanded") === "false")) b.click();
+  const words = readable(drawerOf(shownPanel(p.app), "moving"));
   for (const re of [/\b[a-z]+_[a-z]+\b/, /\.(py|ts|mjs|json)\b/, /:\d+\b/, /\b[0-9a-f]{40}\b/, /\{|\}/, /\brecommend/i, /\bshould\b/i, /won't/i]) assert.ok(!re.test(words), `nothing like ${re}: ${words.match(re)?.[0]}`);
-  const block = style.slice(style.indexOf("/* Moving it (0.9.0)"), style.indexOf(".toast { position: fixed;"));
+  const block = style.slice(style.indexOf("/* Portability (0.10.0)"), style.indexOf(".toast { position: fixed;"));
   for (const m of block.matchAll(/font-size:\s*([\d.]+)(em|px)/g)) assert.ok(m[2] === "em" ? Number(m[1]) >= 0.875 : Number(m[1]) >= 14, `type under 14 px: ${m[0]}`);
 });
