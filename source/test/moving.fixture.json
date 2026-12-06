@@ -1,0 +1,2289 @@
+{
+ "state": "done",
+ "destinations": [
+  {
+   "harness": "claude-managed-agents",
+   "name": "Claude Managed Agents",
+   "platform": "claude-managed-agents"
+  },
+  {
+   "harness": "gemini-agent-runtime",
+   "name": "Gemini Agent Runtime",
+   "platform": "google-adk"
+  }
+ ],
+ "not_assessed": [
+  {
+   "harness": "cursor",
+   "name": "Cursor"
+  }
+ ],
+ "started_at": "2026-12-06T18:00:00Z",
+ "assessment": {
+  "composition": {
+   "name": "design-agent",
+   "parts": 898,
+   "portable": 848,
+   "bound": 40
+  },
+  "newest_check": "2026-12-05",
+  "destinations": [
+   {
+    "platform": {
+     "id": "claude-managed-agents",
+     "name": "Claude Managed Agents"
+    },
+    "summary": "Most of it moves to Claude Managed Agents; a few parts need a swap.",
+    "counts": {
+     "moves_as_is": 848,
+     "exact": 0,
+     "close": 38,
+     "partial": 0,
+     "workaround": 0,
+     "not_known": 1,
+     "not_in_map": 1,
+     "gap": 0
+    },
+    "parts": [
+     {
+      "id": "report_progress",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "start_task",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "check_tasks",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "cancel_task",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "schedule_wakeup",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "resume_task",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "save_observations",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "read_observations",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "rate_observation",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "learn_from_job",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "look",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "start_looks",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "pick_look",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "run_pipeline",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "answer_pipeline",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "steer_task",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "watch_progress",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "start_render_job",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "stop_watch",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "upload_files",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "fetch_asset",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "generate_image",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "generate_voiceover",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "generate_sound_effect",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "generate_music",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "transcribe_audio",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "list_recent_projects",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "get_render_status",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "list_traces",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "read_trace",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "custom tools in agent tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "worker",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "multiagent: subagents and dynamic workflows",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target no",
+         "takes": "blocking (not confirmed on target): Wait for the helper result inside the parent loop."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "general-purpose",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "multiagent: subagents and dynamic workflows",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target no",
+         "takes": "blocking (not confirmed on target): Wait for the helper result inside the parent loop."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "low",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "multiagent: subagents and dynamic workflows",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target no",
+         "takes": "blocking (not confirmed on target): Wait for the helper result inside the parent loop."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "xhigh",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "multiagent: subagents and dynamic workflows",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target no",
+         "takes": "blocking (not confirmed on target): Wait for the helper result inside the parent loop."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "max",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "multiagent: subagents and dynamic workflows",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target no",
+         "takes": "blocking (not confirmed on target): Wait for the helper result inside the parent loop."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "learning",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "multiagent: subagents and dynamic workflows",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target no",
+         "takes": "blocking (not confirmed on target): Wait for the helper result inside the parent loop."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "memory",
+      "kind": "tool",
+      "native": "AsyncPostgresSaver, BaseStore, CompositeBackend, FilesystemBackend, InMemorySaver, InMemoryStore, checkpointer, memories",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Memory",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Memory stores",
+          "standard": null,
+          "name": null
+         },
+         "differs": "scope_conversation: source yes, target no",
+         "takes": "scope_conversation: Keep thread state in the platform session or checkpointer."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "channel-slack",
+      "kind": "tool",
+      "native": "channel",
+      "bound": "deepagents",
+      "status": "not_known",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Channels",
+        "status": "not_known",
+        "why": "the docs the map was made from do not settle it",
+        "answer": {
+         "answer_kind": "native",
+         "grade": "unknown",
+         "target": {
+          "kind": "native",
+          "native_name": null,
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "Read the target docs for this feature first; fallbacks below apply meanwhile.\nslack (not confirmed on target): Slack adapter that relays messages to the agent API and posts replies."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "schedule-housekeeping",
+      "kind": "tool",
+      "native": "schedule",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Schedules and background work",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Scheduled deployments",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": null
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "langsmith",
+      "kind": "tool",
+      "native": "LangSmith service",
+      "bound": "langsmith",
+      "status": "not_in_map",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Tracing and evaluation",
+        "status": "not_in_map",
+        "why": "the map has no answer for tracing evaluation from LangSmith Deployment (Agent Server) to Claude Managed Agents",
+        "answer": null,
+        "addon_options": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "platform": {
+     "id": "google-adk",
+     "name": "Agent Development Kit (ADK)"
+    },
+    "summary": "Most of it moves to Agent Development Kit (ADK); a few parts need a swap.",
+    "counts": {
+     "moves_as_is": 848,
+     "exact": 0,
+     "close": 36,
+     "partial": 1,
+     "workaround": 0,
+     "not_known": 2,
+     "not_in_map": 1,
+     "gap": 0
+    },
+    "parts": [
+     {
+      "id": "report_progress",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "start_task",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "check_tasks",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "cancel_task",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "schedule_wakeup",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "resume_task",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "save_observations",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "read_observations",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "rate_observation",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "learn_from_job",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "look",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "start_looks",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "pick_look",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "run_pipeline",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "answer_pipeline",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "steer_task",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "watch_progress",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "start_render_job",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "stop_watch",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "upload_files",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "fetch_asset",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "generate_image",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "generate_voiceover",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "generate_sound_effect",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "generate_music",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "transcribe_audio",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "list_recent_projects",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "get_render_status",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "list_traces",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "read_trace",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Custom code tools",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "Function tools, OpenAPI tools",
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "worker",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "sub_agents, AgentTool, workflow agents",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target yes",
+         "takes": "background (not confirmed on target): Run the helper as its own job or A2A task and poll it (a workflow engine such as Temporal, Inngest or Trigger.dev can hold the job).\nblocking (not confirmed on target): Wait for the helper result inside the parent loop.\nown_tools (not confirmed on target): Give the helper its own agent definition and tool list."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "general-purpose",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "sub_agents, AgentTool, workflow agents",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target yes",
+         "takes": "background (not confirmed on target): Run the helper as its own job or A2A task and poll it (a workflow engine such as Temporal, Inngest or Trigger.dev can hold the job).\nblocking (not confirmed on target): Wait for the helper result inside the parent loop.\nown_tools (not confirmed on target): Give the helper its own agent definition and tool list."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "low",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "sub_agents, AgentTool, workflow agents",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target yes",
+         "takes": "background (not confirmed on target): Run the helper as its own job or A2A task and poll it (a workflow engine such as Temporal, Inngest or Trigger.dev can hold the job).\nblocking (not confirmed on target): Wait for the helper result inside the parent loop.\nown_tools (not confirmed on target): Give the helper its own agent definition and tool list."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "xhigh",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "sub_agents, AgentTool, workflow agents",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target yes",
+         "takes": "background (not confirmed on target): Run the helper as its own job or A2A task and poll it (a workflow engine such as Temporal, Inngest or Trigger.dev can hold the job).\nblocking (not confirmed on target): Wait for the helper result inside the parent loop.\nown_tools (not confirmed on target): Give the helper its own agent definition and tool list."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "max",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "sub_agents, AgentTool, workflow agents",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target yes",
+         "takes": "background (not confirmed on target): Run the helper as its own job or A2A task and poll it (a workflow engine such as Temporal, Inngest or Trigger.dev can hold the job).\nblocking (not confirmed on target): Wait for the helper result inside the parent loop.\nown_tools (not confirmed on target): Give the helper its own agent definition and tool list."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "learning",
+      "kind": "helper",
+      "native": "SubAgent",
+      "bound": "deepagents",
+      "status": "close",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Sub-agents / helpers",
+        "status": "close",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "close",
+         "target": {
+          "kind": "native",
+          "native_name": "sub_agents, AgentTool, workflow agents",
+          "standard": null,
+          "name": null
+         },
+         "differs": "shares_parent_context: source optional, target yes",
+         "takes": "background (not confirmed on target): Run the helper as its own job or A2A task and poll it (a workflow engine such as Temporal, Inngest or Trigger.dev can hold the job).\nblocking (not confirmed on target): Wait for the helper result inside the parent loop.\nown_tools (not confirmed on target): Give the helper its own agent definition and tool list."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "memory",
+      "kind": "tool",
+      "native": "AsyncPostgresSaver, BaseStore, CompositeBackend, FilesystemBackend, InMemorySaver, InMemoryStore, checkpointer, memories",
+      "bound": "deepagents",
+      "status": "partial",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Memory",
+        "status": "partial",
+        "why": null,
+        "answer": {
+         "answer_kind": "native",
+         "grade": "partial",
+         "target": {
+          "kind": "native",
+          "native_name": "MemoryService (InMemory, Memory Bank, RAG)",
+          "standard": null,
+          "name": null
+         },
+         "differs": "scope_conversation: source yes, target no",
+         "takes": "scope_conversation: Keep thread state in the platform session or checkpointer.\nscope_org (not confirmed on target): Attach a memory addon keyed by organization, read-only for most agents."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "channel-slack",
+      "kind": "tool",
+      "native": "channel",
+      "bound": "deepagents",
+      "status": "not_known",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Channels",
+        "status": "not_known",
+        "why": "the docs the map was made from do not settle it",
+        "answer": {
+         "answer_kind": "native",
+         "grade": "unknown",
+         "target": {
+          "kind": "native",
+          "native_name": null,
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "Read the target docs for this feature first; fallbacks below apply meanwhile.\nslack (not confirmed on target): Slack adapter that relays messages to the agent API and posts replies."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "schedule-housekeeping",
+      "kind": "tool",
+      "native": "schedule",
+      "bound": "deepagents",
+      "status": "not_known",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Schedules and background work",
+        "status": "not_known",
+        "why": "the docs the map was made from do not settle it",
+        "answer": {
+         "answer_kind": "native",
+         "grade": "unknown",
+         "target": {
+          "kind": "native",
+          "native_name": null,
+          "standard": null,
+          "name": null
+         },
+         "differs": null,
+         "takes": "Read the target docs for this feature first; fallbacks below apply meanwhile.\ncron (not confirmed on target): Use an external scheduler (Temporal, Inngest, Trigger.dev or cloud cron) that calls the agent API.\nsurvives_without_session (not confirmed on target): Run the schedule on a hosted scheduler instead of a laptop session."
+        },
+        "addon_options": []
+       }
+      ]
+     },
+     {
+      "id": "langsmith",
+      "kind": "tool",
+      "native": "LangSmith service",
+      "bound": "langsmith",
+      "status": "not_in_map",
+      "why": null,
+      "results": [
+       {
+        "feature_name": "Tracing and evaluation",
+        "status": "not_in_map",
+        "why": "the map has no answer for tracing evaluation from LangSmith Deployment (Agent Server) to Agent Development Kit (ADK)",
+        "answer": null,
+        "addon_options": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

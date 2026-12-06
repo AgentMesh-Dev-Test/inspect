@@ -39,6 +39,14 @@
     the setting (view/open-page, a Next addition); a host that says nothing
     of preferences gets the harnesses themselves. From AgentMesh's agent
     platforms database. Facts by rule, never advice.
+    Moving it (0.9.0), last on this tab: what AgentMesh's Migrate agent says
+    moving the agent to each preferred harness takes, from the equivalence map.
+    The platform asks Migrate once Inspect delivers, and the host hands the
+    result in view/data's `moving` (a Next addition): one row for each
+    destination with its counts in one line, and, opened, the bound parts by
+    answer (native, standard, add-on, not known, not in the map, gap), each
+    with what it becomes, what differs, what it takes and the add-ons. While
+    Migrate runs, one status and placeholders; if it fails, one short line.
   - Risks: the risks by level, which are also the filter, the summary for
     security, and every risk highest first.
   - Tests and gaps (0.7.0): the answer first, in one line (how many tests,
@@ -57,8 +65,8 @@
   Nothing on the page names a file, a line or an advisory id: this frame
   opens no link, so a reference would be dead text. Icons are drawn here, in
   the text's color: the brands' marks from Simple Icons (CC0), and a letter
-  for any other system; nothing is fetched. The two Next additions are used only when the host
-  shows it has them (host_settings in view/data); any other host never sees
+  for any other system; nothing is fetched. The Next additions are used only when the host
+  shows it has them (host_settings and moving in view/data); any other host never sees
   them. Body text is 16px or larger and
   nothing is under 14px. A level, a need or a step is always a word and a
   shape, never a color alone.
@@ -364,6 +372,36 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .marks > li { grid-template-columns: 7.5em minmax(0, 1fr); }
   .marks > li .says { grid-column: 2; }
   .run { padding: calc(var(--s) * 1.25); }
+}
+
+/* Moving it (0.9.0): one row for each destination; opened, the parts by answer */
+.rows.moving .toggle { grid-template-columns: 1em 40px minmax(0, 1fr) auto; align-items: center; }
+.rows.moving .toggle .side { justify-self: end; }
+.rows.moving .detail { padding-left: calc(var(--s) * 0.5 + 1em + 40px + var(--s) * 1.5); max-width: 90ch; gap: calc(var(--s) * 2); }
+.pick-line { max-width: 70ch; }
+.mv-summary { max-width: 76ch; }
+.mv-group h4 { margin: 0 0 calc(var(--s) * 0.75); font-size: 1em; font-weight: 700; }
+.mv-group h4 .n, .mv-name .n { color: var(--muted); font-weight: 500; font-size: 0.94em; font-variant-numeric: tabular-nums; }
+.mv-items { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--s) * 1.5); }
+.mv-item { display: grid; gap: calc(var(--s) * 0.5); padding-bottom: calc(var(--s) * 1.5); border-bottom: 1px solid var(--border); min-width: 0; }
+.mv-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.mv-name { margin: 0; font-weight: 650; display: flex; flex-wrap: wrap; gap: 0.2em 0.9em; align-items: baseline; overflow-wrap: anywhere; }
+.mv-dl { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: calc(var(--s) * 0.4) calc(var(--s) * 1.5); margin: 0; align-items: baseline; }
+.mv-dl dt { color: var(--muted); font-size: 0.94em; }
+.mv-dl dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.mv-sub { margin: 0 0 calc(var(--s) * 0.4); color: var(--muted); font-size: 0.94em; font-weight: 600; }
+.mv-addons ul { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--s) * 0.5); }
+.mv-addons li { overflow-wrap: anywhere; }
+.mv-an { font-weight: 600; margin-right: 0.6em; }
+.mv-at { color: var(--muted); }
+.mv-status { margin-top: 0; margin-bottom: calc(var(--s) * 1.5); }
+.mv-failed { display: flex; gap: 0.4em; align-items: center; max-width: 70ch; }
+@media (max-width: 640px) {
+  .rows.moving .toggle { grid-template-columns: 1em 40px minmax(0, 1fr); align-items: start; }
+  .rows.moving .toggle .side { grid-column: 3; justify-self: start; }
+  .rows.moving .detail { padding-left: calc(var(--s) * 0.5 + 1em + var(--s) * 0.75); }
+  .mv-dl { grid-template-columns: 1fr; gap: 0; }
+  .mv-dl dd { margin-bottom: calc(var(--s) * 0.6); }
 }
 
 .toast { position: fixed; right: calc(var(--s) * 2); bottom: calc(var(--s) * 2); background: var(--text); color: var(--bg); border-radius: var(--radius); padding: calc(var(--s) * 0.75) calc(var(--s) * 1.5); font-size: 0.94em; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 20; }
@@ -1717,6 +1755,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
         el("span", { class: "tie-swap", text: rowSwap(r) })))));
     }
     out.push(...drawRunIn(p));
+    out.push(...drawMoving());
     out.push(dbLine(p));
     return out;
   }
@@ -1750,6 +1789,142 @@ button { font: inherit; color: inherit; cursor: pointer; }
       saidAbove ? null : el("p", { class: "takes", text: `${one(h.takes).replace(/[.]$/, "")}.` }),
       lines.length ? el("ul", {}, lines.map((l) => el("li", {}, mark(RUN[l.state] ?? RUN.unknown),
         el("button", { class: "ref", type: "button", "data-k": `run:${h.harness}:${l.capability}`, onclick: (e) => openViewer(runCell(p, h, l), e.currentTarget) }, l.title)))) : null);
+  }
+  // ── Moving it (0.9.0) ──
+  // What AgentMesh's Migrate agent says moving this agent to each of the
+  // organization's preferred harnesses would take, from the equivalence map.
+  // The platform asks Migrate after this job delivers (the host hands the
+  // result in view/data's `moving`, a Next addition); the view only draws it.
+  // One row for each destination with its counts in one line; opened, the
+  // bound parts by answer: what each becomes, what differs, what it takes
+  // and the add-ons that could fill it. Facts by rule, never a recommendation.
+  const GRADE = { exact: ["yes", "Exact"], close: ["part", "Close"], partial: ["part", "Partly"], workaround: ["ask", "Workaround"] };
+  const DEST_STATE = { gap: ["no", "Has gaps"], swap: ["part", "Needs swaps"], fine: ["yes", "Moves as it is"], unknown: ["ask", "Not fully known"] };
+  // The answers a bound part can come out as, in the order they are shown.
+  const MOVE_GROUPS = [["native", "Native"], ["standard", "Standard"], ["addon", "Add-on"], ["not_known", "Not known"], ["not_in_map", "Not in the map"], ["gap", "Gap"]];
+  const movingOf = () => { const m = state.params?.moving; return m && typeof m === "object" && typeof m.state === "string" ? m : null; };
+  // One destination's counts in one plain line.
+  function movingLine(c) {
+    const n = (k) => Number(c?.[k]) || 0;
+    const swaps = n("exact") + n("close") + n("partial") + n("workaround");
+    const bits = [`${plural(n("moves_as_is"), "part")} ${n("moves_as_is") === 1 ? "moves" : "move"} as ${n("moves_as_is") === 1 ? "it is" : "they are"}`,
+      swaps ? `${num(swaps)} ${swaps === 1 ? "needs" : "need"} a swap` : "none need a swap"];
+    if (n("not_known")) bits.push(`${num(n("not_known"))} not known`);
+    if (n("not_in_map")) bits.push(`${num(n("not_in_map"))} not in the map`);
+    bits.push(n("gap") ? plural(n("gap"), "gap") : "no gaps");
+    return bits.join("; ");
+  }
+  const destState = (c) => {
+    const n = (k) => Number(c?.[k]) || 0;
+    if (n("gap")) return DEST_STATE.gap;
+    if (n("exact") + n("close") + n("partial") + n("workaround")) return DEST_STATE.swap;
+    if (n("not_known") + n("not_in_map")) return DEST_STATE.unknown;
+    return DEST_STATE.fine;
+  };
+  // The group a part belongs in, and the answer that put it there: the
+  // limiting one of its features (the first whose status is the part's own).
+  function groupOf(p) {
+    if (["not_known", "not_in_map", "gap"].includes(p.status)) return { key: p.status, result: (p.results ?? []).find((r) => r.status === p.status) ?? null };
+    const r = (p.results ?? []).find((x) => x.status === p.status) ?? (p.results ?? [])[0] ?? null;
+    return { key: ["native", "standard", "addon"].includes(r?.answer?.answer_kind) ? r.answer.answer_kind : "native", result: r };
+  }
+  function becomes(a) {
+    const t = a?.target ?? {};
+    if (a?.answer_kind === "native") return one(t.native_name) || "Its own feature";
+    if (a?.answer_kind === "standard") return one(t.standard) ? `The ${one(t.standard)} standard` : "An open standard";
+    if (a?.answer_kind === "addon") return one(t.name) ? `The ${one(t.name)} add-on` : "An add-on";
+    return "";
+  }
+  // The parts of one group: the same answer once, with how many parts it covers.
+  function groupItems(parts, key) {
+    const seen = new Map();
+    for (const p of parts) {
+      const r = groupOf(p).result;
+      const a = r?.answer;
+      const name = one(r?.feature_name) || one(p.native) || one(p.kind) || "A part";
+      const sig = ["not_known", "not_in_map", "gap"].includes(key) ? `${name}|${one(p.native)}|${one(p.bound)}` : `${name}|${becomes(a)}|${one(a?.differs)}|${one(a?.takes)}`;
+      if (!seen.has(sig)) seen.set(sig, { name, p, r, a, count: 0 });
+      seen.get(sig).count += 1;
+    }
+    return [...seen.values()];
+  }
+  function moveItem(it, key) {
+    const a = it.a;
+    const rows = [];
+    if (["native", "standard", "addon"].includes(key)) rows.push(["Becomes", becomes(a)]);
+    if (a && one(a.differs)) rows.push(["What differs", one(a.differs)]);
+    if (a && one(a.takes)) rows.push(["What it takes", one(a.takes)]);
+    if (["not_known", "not_in_map", "gap"].includes(key)) {
+      const why = one(it.r?.why) || one(it.p?.why);
+      if (why) rows.push(["Why", `${cap(why).replace(/[.]+$/, "")}.`]);
+    }
+    const all = (it.r?.addon_options ?? []).filter((o) => one(o.name));
+    // An add-on answer's first option is the answer itself, said once.
+    const opts = key === "addon" ? all.slice(1) : all;
+    return el("li", { class: "mv-item" },
+      el("p", { class: "mv-name" }, el("span", { text: it.name }),
+        a && GRADE[a.grade] && ["native", "standard", "addon"].includes(key) ? mark(GRADE[a.grade]) : null,
+        it.count > 1 ? el("span", { class: "n", text: `${num(it.count)} parts` }) : null),
+      rows.length ? el("dl", { class: "mv-dl" }, rows.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])) : null,
+      opts.length ? el("div", { class: "mv-addons" }, el("p", { class: "mv-sub", text: key === "addon" ? "Other add-ons" : "Add-ons that could fill it" }),
+        el("ul", {}, opts.map((o) => el("li", {}, el("span", { class: "mv-an", text: `${one(o.name)}${one(o.vendor) ? `, ${one(o.vendor)}` : ""}` }),
+          GRADE[o.grade] ? mark(GRADE[o.grade]) : null, one(o.takes) ? el("span", { class: "mv-at", text: ` ${one(o.takes)}` }) : null)))) : null);
+  }
+  function drawDest(d) {
+    const name = one(d.platform?.name) || one(d.platform?.id);
+    const key = `mv:${one(d.platform?.id)}`;
+    const open = state.open.has(key);
+    const detailId = `d-${key}`;
+    const parts = (d.parts ?? []).filter((p) => p.status && p.status !== "as_is");
+    const li = el("li", { class: "row" },
+      el("button", { class: "toggle", type: "button", "aria-expanded": open ? "true" : "false", "aria-controls": detailId, "data-k": key, onclick: () => toggleOpen(key) },
+        el("span", { class: "chev", "aria-hidden": "true", text: open ? "▾" : "▸" }),
+        systemIcon(name),
+        el("span", { class: "tt" }, el("span", { class: "name", text: name }), el("span", { class: "under", text: movingLine(d.counts) })),
+        el("span", { class: "side" }, mark(destState(d.counts)))));
+    if (open) {
+      const groups = MOVE_GROUPS.map(([k, title]) => { const mine = parts.filter((p) => groupOf(p).key === k); return { k, title, n: mine.length, items: groupItems(mine, k) }; }).filter((g) => g.n);
+      li.append(el("div", { class: "detail mv-detail", id: detailId },
+        one(d.summary) ? el("p", { class: "mv-summary", text: one(d.summary) }) : null,
+        groups.length ? groups.map((g) => el("section", { class: "mv-group" },
+          el("h4", {}, g.title, el("span", { class: "n", text: ` ${plural(g.n, "part")}` })),
+          el("ul", { class: "mv-items" }, g.items.map((it) => moveItem(it, g.k))))) : el("p", { class: "quiet", text: "Nothing to swap: every part moves as it is." })));
+    }
+    return li;
+  }
+  function drawMoving() {
+    const m = movingOf();
+    // A host that says nothing of it gets no section.
+    if (!m) return [];
+    const out = [el("h2", { text: "Moving it" })];
+    const prefs = hostPrefs();
+    if (prefs && !prefs.length) {
+      out.push(el("p", { class: "pick-line" }, "No harnesses picked yet, so there is nothing to check. ",
+        el("button", { class: "ref", type: "button", "data-k": "pick-harnesses-moving", onclick: () => openPage("preferred-harnesses") }, "Pick your harnesses")));
+      return out;
+    }
+    const not = (m.not_assessed ?? []).map((x) => one(x.name)).filter(Boolean);
+    const notLine = not.length ? el("p", { class: "quiet", text: `Not assessed: ${andList(not)}. AgentMesh's comparison doesn't cover ${not.length === 1 ? "it" : "them"} yet.` }) : null;
+    if (m.state === "running") {
+      const dests = (m.destinations ?? []).map((x) => one(x.name)).filter(Boolean);
+      out.push(el("div", { class: "status mv-status", role: "status" }, el("span", { class: "spin", "aria-hidden": "true" }), el("p", { class: "now", text: `Checking what moving it takes${dests.length ? ` to ${andList(dests)}` : ""}` })));
+      out.push(skRows((m.destinations ?? []).length || 2, true));
+      if (notLine) out.push(notLine);
+      return out;
+    }
+    if (m.state === "failed") {
+      out.push(el("p", { class: "mv-failed" }, shape("no", 14), el("span", { text: " Couldn't check what moving it takes. Run Inspect again to try once more." })));
+      return out;
+    }
+    if (m.state === "none") {
+      out.push(el("p", { class: "quiet", text: not.length && !(m.destinations ?? []).length ? `AgentMesh's comparison doesn't cover ${andList(not)} yet.` : "Moving it hasn't been checked for this report." }));
+      return out;
+    }
+    const dests = Array.isArray(m.assessment?.destinations) ? m.assessment.destinations : [];
+    if (!dests.length) { out.push(el("p", { class: "quiet", text: "Moving it hasn't been checked for this report." })); return out; }
+    out.push(el("ul", { class: "rows moving" }, dests.map(drawDest)));
+    if (notLine) out.push(notLine);
+    return out;
   }
   // A row's one line: how hard it is to swap, or why there is nothing to swap.
   function rowSwap(r) {
