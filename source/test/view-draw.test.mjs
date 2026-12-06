@@ -960,7 +960,7 @@ test("[F6.A13] 0.9.0: Moving it says nothing a person cannot use: no file, no id
   shownPanel(p.app).querySelector('button[data-k="mv:claude-managed-agents"]').click();
   shownPanel(p.app).querySelector('button[data-k="mv:google-adk"]').click();
   const words = readable(shownPanel(p.app).querySelector("ul.rows.moving"));
-  for (const re of [/\.(py|ts|mjs|json)\b/, /:\d+\b/, /\b[0-9a-f]{40}\b/, /\{|\}/, /\brecommend/i, /\bshould\b/i, /won't/i]) assert.ok(!re.test(words), `nothing like ${re}: ${words.match(re)?.[0]}`);
+  for (const re of [/\b[a-z]+_[a-z]+\b/, /\.(py|ts|mjs|json)\b/, /:\d+\b/, /\b[0-9a-f]{40}\b/, /\{|\}/, /\brecommend/i, /\bshould\b/i, /won't/i]) assert.ok(!re.test(words), `nothing like ${re}: ${words.match(re)?.[0]}`);
   const block = style.slice(style.indexOf("/* Moving it (0.9.0)"), style.indexOf(".toast { position: fixed;"));
   for (const m of block.matchAll(/font-size:\s*([\d.]+)(em|px)/g)) assert.ok(m[2] === "em" ? Number(m[1]) >= 0.875 : Number(m[1]) >= 14, `type under 14 px: ${m[0]}`);
 });
