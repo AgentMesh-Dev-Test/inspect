@@ -32,6 +32,7 @@
 //   needs: node >= 22; GITHUB_API, OSV_API, the model's four settings, and
 //   the job credential and platform address the platform gives a job
 //   (MESH_JOB_JWT, MESH_JOB_NKEY_SEED, MESH_API_BASE)
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
@@ -56,8 +57,9 @@ import { loadedSkills, pickPlugin, pluginFacts, scopeOf, shapeOf, subjectOf } fr
 import { loadDatabase, platformUses, readingOf } from "./platforms.mjs";
 import { guidanceOf } from "./guidance.mjs";
 import { applyGroups, applySingleProvider, groupFindings, modelProvider } from "./needs.mjs";
+import { composeChecked, licenseOf, PIECE as COMPOSITION_PIECE, PIECE_MEDIA_TYPE, STANDARD as COMPOSITION_STANDARD } from "./composition.mjs";
 
-export const VERSION = "0.7.3";
+export const VERSION = "0.8.0";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
@@ -68,7 +70,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
  * status line as each stage begins, and `onStart` the repository and the
  * commit once the archive is read, before the first finding.
  */
-export async function inspect({ text, workDir, env = process.env, fetchImpl = fetch, ask, screen = (lines) => screenLines(lines, { env, fetchImpl }), now = () => new Date(), onFinding, onStatus = () => {}, onStart = () => {} } = {}) {
+export async function inspect({ text, workDir, env = process.env, fetchImpl = fetch, ask, screen = (lines) => screenLines(lines, { env, fetchImpl }), now = () => new Date(), composer = composeChecked, onFinding, onStatus = () => {}, onStart = () => {} } = {}) {
   const startedAt = now().toISOString();
   const req = readRequest(text);
   if (!req.ok) return { code: 0, reply: req.refusal };
@@ -309,13 +311,21 @@ export async function inspect({ text, workDir, env = process.env, fetchImpl = fe
     }
 
     Object.assign(usage, { screening_requests: screening.requests, screened_passages: screening.passages, screening_held: screening.held });
+    // 0.8.0: the agent's Agent Composition, from the facts and files alone,
+    // checked against the published schema before it is written. A failure is
+    // recorded in the report and the rest is delivered all the same.
+    const composed = composer({ owner, name, sha, url, license: licenseOf(facts), files, read, bytesOf, facts, subject });
+    const compositionText = composed.ok ? `${JSON.stringify(composed.composition, null, 2)}\n` : null;
+    const composition = composed.ok
+      ? { standard: COMPOSITION_STANDARD, written: true, file: "composition.json", sha256: createHash("sha256").update(compositionText).digest("hex"), counts: composed.counts }
+      : { standard: COMPOSITION_STANDARD, written: false, failures: composed.errors.length, failed: composed.errors.slice(0, 20) /* cut-ok: failures counts every one */.map((e) => `${e.at} ${e.why}`), ...(composed.counts ? { counts: composed.counts } : {}) };
     const commitFact = facts.find((f) => f.kind === "commit");
     const report = deepScrub(buildReport({
       owner, name, url, sha, checked: archive.commit === sha, date: commitFact?.data?.date ?? null, version: VERSION, now: now().toISOString(),
-      findings: emitter.findings(), held, facts, bom, osv, usage, subject, portability,
+      findings: emitter.findings(), held, facts, bom, osv, usage, subject, portability, composition,
     }));
     onStatus(stepLine(5, "Finishing the report"));
-    return { code: 0, reply: deepScrub(replyOf(report, { notes })), report, bom };
+    return { code: 0, reply: deepScrub(replyOf(report, { notes })), report, bom, ...(compositionText ? { composition: compositionText } : {}) };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -329,15 +339,17 @@ export const STEP = "inspect-a-repository";
 /** Write what a job hands back under its folder: the three pieces and
  *  pieces.json, each entry with its name, step, path, media type and one
  *  sentence saying what it is. */
-export function writeOutputs(jobDir, { report, bom }) {
+export function writeOutputs(jobDir, { report, bom, composition }) {
   mkdirSync(join(jobDir, "out"), { recursive: true });
   writeFileSync(join(jobDir, "out", "inspection.json"), `${JSON.stringify(report, null, 2)}\n`);
   writeFileSync(join(jobDir, "out", "inspection.md"), markdownOf(report));
   writeFileSync(join(jobDir, "out", "sbom.cdx.json"), `${JSON.stringify(bom, null, 2)}\n`);
+  if (composition) writeFileSync(join(jobDir, "out", "composition.json"), composition);
   const pieces = [
     { name: "inspection", step: STEP, path: "out/inspection.json", media_type: "application/vnd.agentmesh.inspection-report+json", about: "The inspection report: the findings in eight sections, each citing a file and line at the commit, with the facts they rest on." },
     { name: "inspection-md", step: STEP, path: "out/inspection.md", media_type: "text/markdown", about: "The same report as Markdown, for a person to read." },
     { name: "sbom", step: STEP, path: "out/sbom.cdx.json", media_type: "application/vnd.cyclonedx+json", about: "The dependency list as a CycloneDX bill of materials, made by rule." },
+    ...(composition ? [{ name: COMPOSITION_PIECE, step: STEP, path: "out/composition.json", media_type: PIECE_MEDIA_TYPE, about: `The agent's Agent Composition (${COMPOSITION_STANDARD}): what it is made of and how its parts relate, made from its files by rule and checked against the published schema.` }] : []),
   ];
   writeFileSync(join(jobDir, "pieces.json"), `${JSON.stringify(pieces, null, 2)}\n`);
 }

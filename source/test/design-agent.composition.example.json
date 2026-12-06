@@ -1,0 +1,1066 @@
+{
+  "$schema": "../schema/composition.schema.json",
+  "note": "An excerpt. It lists all 36 skills with where each was copied from, the 15 skills media-production routes to, the 16 skills that build on hyperframes, the twelve files pr-to-video reads from four other skills, and the other parts and links that Agent Composition section 5 names. It does not list the 793 files inside the skills or the other links between skills (62 links between 34 pairs of skills in all, counted across every markdown file in the skills), and it names only some of the agent's tools. Built from langchain-ai/design-agent at commit 86d8f66.",
+  "agent": {
+    "name": "design-agent",
+    "version": "86d8f66",
+    "source": "https://github.com/langchain-ai/design-agent",
+    "license": "Apache-2.0"
+  },
+  "parts": [
+    {
+      "id": "instructions",
+      "kind": "instructions",
+      "path": "instructions.md",
+      "portable": true
+    },
+    {
+      "id": "brand-design",
+      "kind": "skill",
+      "path": "skills/brand-design",
+      "portable": true
+    },
+    {
+      "id": "content-brief",
+      "kind": "skill",
+      "path": "skills/content-brief",
+      "portable": true
+    },
+    {
+      "id": "data-viz",
+      "kind": "skill",
+      "path": "skills/data-viz",
+      "portable": true
+    },
+    {
+      "id": "design-wiki",
+      "kind": "skill",
+      "path": "skills/design-wiki",
+      "portable": true
+    },
+    {
+      "id": "embedded-captions",
+      "kind": "skill",
+      "path": "skills/embedded-captions",
+      "portable": true
+    },
+    {
+      "id": "faceless-explainer",
+      "kind": "skill",
+      "path": "skills/faceless-explainer",
+      "portable": true
+    },
+    {
+      "id": "film-breakdown",
+      "kind": "skill",
+      "path": "skills/film-breakdown",
+      "portable": true
+    },
+    {
+      "id": "general-video",
+      "kind": "skill",
+      "path": "skills/general-video",
+      "portable": true
+    },
+    {
+      "id": "gif-edit",
+      "kind": "skill",
+      "path": "skills/gif-edit",
+      "portable": true
+    },
+    {
+      "id": "hyperframes",
+      "kind": "skill",
+      "path": "skills/hyperframes",
+      "portable": true
+    },
+    {
+      "id": "hyperframes-animation",
+      "kind": "skill",
+      "path": "skills/hyperframes-animation",
+      "portable": true
+    },
+    {
+      "id": "hyperframes-audio",
+      "kind": "skill",
+      "path": "skills/hyperframes-audio",
+      "portable": true
+    },
+    {
+      "id": "hyperframes-cli",
+      "kind": "skill",
+      "path": "skills/hyperframes-cli",
+      "portable": true
+    },
+    {
+      "id": "hyperframes-core",
+      "kind": "skill",
+      "path": "skills/hyperframes-core",
+      "portable": true
+    },
+    {
+      "id": "hyperframes-creative",
+      "kind": "skill",
+      "path": "skills/hyperframes-creative",
+      "portable": true
+    },
+    {
+      "id": "hyperframes-keyframes",
+      "kind": "skill",
+      "path": "skills/hyperframes-keyframes",
+      "portable": true
+    },
+    {
+      "id": "hyperframes-registry",
+      "kind": "skill",
+      "path": "skills/hyperframes-registry",
+      "portable": true
+    },
+    {
+      "id": "image-generation",
+      "kind": "skill",
+      "path": "skills/image-generation",
+      "portable": true
+    },
+    {
+      "id": "image-ops",
+      "kind": "skill",
+      "path": "skills/image-ops",
+      "portable": true
+    },
+    {
+      "id": "langsmith-trace",
+      "kind": "skill",
+      "path": "skills/langsmith-trace",
+      "portable": true
+    },
+    {
+      "id": "launch-film",
+      "kind": "skill",
+      "path": "skills/launch-film",
+      "portable": true
+    },
+    {
+      "id": "media-production",
+      "kind": "skill",
+      "path": "skills/media-production",
+      "portable": true
+    },
+    {
+      "id": "media-use",
+      "kind": "skill",
+      "path": "skills/media-use",
+      "portable": true
+    },
+    {
+      "id": "motion-direction",
+      "kind": "skill",
+      "path": "skills/motion-direction",
+      "portable": true
+    },
+    {
+      "id": "motion-graphics",
+      "kind": "skill",
+      "path": "skills/motion-graphics",
+      "portable": true
+    },
+    {
+      "id": "music-to-video",
+      "kind": "skill",
+      "path": "skills/music-to-video",
+      "portable": true
+    },
+    {
+      "id": "paper-design",
+      "kind": "skill",
+      "path": "skills/paper-design",
+      "portable": true
+    },
+    {
+      "id": "pr-to-video",
+      "kind": "skill",
+      "path": "skills/pr-to-video",
+      "portable": true
+    },
+    {
+      "id": "reference-study",
+      "kind": "skill",
+      "path": "skills/reference-study",
+      "portable": true
+    },
+    {
+      "id": "remotion-to-hyperframes",
+      "kind": "skill",
+      "path": "skills/remotion-to-hyperframes",
+      "portable": true
+    },
+    {
+      "id": "slideshow",
+      "kind": "skill",
+      "path": "skills/slideshow",
+      "portable": true
+    },
+    {
+      "id": "sound",
+      "kind": "skill",
+      "path": "skills/sound",
+      "portable": true
+    },
+    {
+      "id": "stills",
+      "kind": "skill",
+      "path": "skills/stills",
+      "portable": true
+    },
+    {
+      "id": "storyboard",
+      "kind": "skill",
+      "path": "skills/storyboard",
+      "portable": true
+    },
+    {
+      "id": "thumbnails",
+      "kind": "skill",
+      "path": "skills/thumbnails",
+      "portable": true
+    },
+    {
+      "id": "visual-verify",
+      "kind": "skill",
+      "path": "skills/visual-verify",
+      "portable": true
+    },
+    {
+      "id": "font-ebgaramond-400",
+      "kind": "file",
+      "path": "skill-binaries/hyperframes-creative/frame-presets/code-editorial/fonts/EBGaramond-400.woff2",
+      "size": 21704,
+      "sha256": "b63448e2680a0dbde70ebb2f3de78f6c515122835491f938e8a8595b46f29210",
+      "portable": true
+    },
+    {
+      "id": "font-ebgaramond-700",
+      "kind": "file",
+      "path": "skill-binaries/hyperframes-creative/frame-presets/code-editorial/fonts/EBGaramond-700.woff2",
+      "size": 23076,
+      "sha256": "5d0f8a497a48fd2a3611d07acc844f65c9fbb35419eafa4e1295f5f0f95f86e4",
+      "portable": true
+    },
+    {
+      "id": "font-inter-400",
+      "kind": "file",
+      "path": "skill-binaries/hyperframes-creative/frame-presets/code-editorial/fonts/Inter-400.woff2",
+      "size": 23664,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc",
+      "portable": true
+    },
+    {
+      "id": "font-inter-700",
+      "kind": "file",
+      "path": "skill-binaries/hyperframes-creative/frame-presets/code-editorial/fonts/Inter-700.woff2",
+      "size": 24356,
+      "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491",
+      "portable": true
+    },
+    {
+      "id": "font-jetbrainsmono-400",
+      "kind": "file",
+      "path": "skill-binaries/hyperframes-creative/frame-presets/code-editorial/fonts/JetBrainsMono-400.woff2",
+      "size": 21168,
+      "sha256": "14425ba9c695763c1547f48a206b7aa60350a33ae23de09f0407877f3fcd89eb",
+      "portable": true
+    },
+    {
+      "id": "font-jetbrainsmono-700",
+      "kind": "file",
+      "path": "skill-binaries/hyperframes-creative/frame-presets/code-editorial/fonts/JetBrainsMono-700.woff2",
+      "size": 21908,
+      "sha256": "d0d4e818808f2a0ba39b2b09d1989366f63494e295f003c7ef436697378507e8",
+      "portable": true
+    },
+    {
+      "id": "mcp-notion",
+      "kind": "tool",
+      "native": "MCP server",
+      "portable": true
+    },
+    {
+      "id": "mcp-linear",
+      "kind": "tool",
+      "native": "MCP server",
+      "portable": true
+    },
+    {
+      "id": "mcp-figma",
+      "kind": "tool",
+      "native": "MCP server",
+      "portable": true
+    },
+    {
+      "id": "mcp-github",
+      "kind": "tool",
+      "native": "MCP server",
+      "portable": true
+    },
+    {
+      "id": "upload_files",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents"
+    },
+    {
+      "id": "fetch_asset",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents"
+    },
+    {
+      "id": "generate_image",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents"
+    },
+    {
+      "id": "list_traces",
+      "kind": "tool",
+      "native": "code tool",
+      "bound": "deepagents"
+    },
+    {
+      "id": "worker",
+      "kind": "helper",
+      "bound": "deepagents",
+      "native": "SubAgent (async)"
+    },
+    {
+      "id": "general-purpose",
+      "kind": "helper",
+      "bound": "deepagents",
+      "native": "SubAgent"
+    },
+    {
+      "id": "learning",
+      "kind": "helper",
+      "bound": "deepagents",
+      "native": "SubAgent"
+    },
+    {
+      "id": "model-lead",
+      "kind": "model",
+      "role": "lead"
+    },
+    {
+      "id": "model-helper",
+      "kind": "model",
+      "role": "helper"
+    },
+    {
+      "id": "model-look",
+      "kind": "model",
+      "role": "look"
+    },
+    {
+      "id": "model-tool-selector",
+      "kind": "model",
+      "role": "tool selector"
+    },
+    {
+      "id": "model-learning",
+      "kind": "model",
+      "role": "learning"
+    },
+    {
+      "id": "sandbox",
+      "kind": "compute",
+      "needs": [
+        "chrome",
+        "ffmpeg",
+        "hyperframes",
+        "fonts"
+      ]
+    },
+    {
+      "id": "images-key",
+      "kind": "key",
+      "service": "OpenAI or Gemini",
+      "for": "image generation"
+    },
+    {
+      "id": "voice-key",
+      "kind": "key",
+      "service": "ElevenLabs",
+      "for": "voice and music"
+    },
+    {
+      "id": "transcripts-key",
+      "kind": "key",
+      "service": "Groq",
+      "for": "transcripts"
+    },
+    {
+      "id": "brand-pack",
+      "kind": "material",
+      "description": "The brand pack the customer supplies, with licensed fonts"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "design-agent",
+      "rel": "follows",
+      "to": "instructions"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "brand-design"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "content-brief"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "data-viz"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "design-wiki"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "embedded-captions"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "faceless-explainer"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "film-breakdown"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "general-video"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "gif-edit"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "hyperframes"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "hyperframes-animation"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "hyperframes-audio"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "hyperframes-cli"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "hyperframes-core"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "hyperframes-creative"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "hyperframes-keyframes"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "hyperframes-registry"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "image-generation"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "image-ops"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "langsmith-trace"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "launch-film"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "media-production"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "media-use"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "motion-direction"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "motion-graphics"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "music-to-video"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "paper-design"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "pr-to-video"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "reference-study"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "remotion-to-hyperframes"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "slideshow"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "sound"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "stills"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "storyboard"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "thumbnails"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "visual-verify"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "mcp-notion"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "mcp-linear"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "mcp-figma"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "mcp-github"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "upload_files"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "fetch_asset"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "generate_image"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "list_traces"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "worker"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "general-purpose"
+    },
+    {
+      "from": "design-agent",
+      "rel": "has",
+      "to": "learning"
+    },
+    {
+      "from": "instructions",
+      "rel": "routes-to",
+      "to": "media-production"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "stills"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "slideshow"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "data-viz"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "image-ops"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "image-generation"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "gif-edit"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "thumbnails"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "storyboard"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "motion-direction"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "hyperframes"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "launch-film"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "sound"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "film-breakdown"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "reference-study"
+    },
+    {
+      "from": "media-production",
+      "rel": "routes-to",
+      "to": "content-brief"
+    },
+    {
+      "from": "embedded-captions",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "faceless-explainer",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "general-video",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "hyperframes-animation",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "hyperframes-audio",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "hyperframes-cli",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "hyperframes-core",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "hyperframes-creative",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "hyperframes-keyframes",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "hyperframes-registry",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "media-use",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "motion-graphics",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "music-to-video",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "remotion-to-hyperframes",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "slideshow",
+      "rel": "builds-on",
+      "to": "hyperframes"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes",
+      "file": "references/plugin-installation.md"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes",
+      "file": "references/brief-contract.md"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes-creative",
+      "file": "references/story-spine.md"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes-animation",
+      "file": "blueprints-index.md"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes",
+      "file": "references/storyboard-format.md"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes",
+      "file": "references/script-format.md"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "media-use",
+      "file": "audio/references/tts.md"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes-animation",
+      "file": "rules-index.md"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes-animation",
+      "file": "rules/"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes",
+      "file": "references/frame-worker-core.md"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes",
+      "file": "references/subagent-dispatch.md"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "reads",
+      "to": "hyperframes-creative",
+      "file": "frame-presets/code-editorial/FRAME.md"
+    },
+    {
+      "from": "hyperframes-creative",
+      "rel": "stores-apart",
+      "to": "font-ebgaramond-400"
+    },
+    {
+      "from": "hyperframes-creative",
+      "rel": "stores-apart",
+      "to": "font-ebgaramond-700"
+    },
+    {
+      "from": "hyperframes-creative",
+      "rel": "stores-apart",
+      "to": "font-inter-400"
+    },
+    {
+      "from": "hyperframes-creative",
+      "rel": "stores-apart",
+      "to": "font-inter-700"
+    },
+    {
+      "from": "hyperframes-creative",
+      "rel": "stores-apart",
+      "to": "font-jetbrainsmono-400"
+    },
+    {
+      "from": "hyperframes-creative",
+      "rel": "stores-apart",
+      "to": "font-jetbrainsmono-700"
+    },
+    {
+      "from": "embedded-captions",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "faceless-explainer",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "general-video",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "hyperframes",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "hyperframes-animation",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "hyperframes-audio",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "hyperframes-cli",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "hyperframes-core",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "hyperframes-creative",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "hyperframes-keyframes",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "hyperframes-registry",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "langsmith-trace",
+      "rel": "copied-from",
+      "source": "langchain-ai/langsmith-skills",
+      "version": "1fb52e836f2d9f8d95c9f0b27d796ab20dac34d1",
+      "license": "MIT"
+    },
+    {
+      "from": "media-use",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "motion-graphics",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "music-to-video",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "pr-to-video",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "remotion-to-hyperframes",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "slideshow",
+      "rel": "copied-from",
+      "source": "heygen-com/hyperframes",
+      "version": "v0.8.169",
+      "license": "Apache-2.0"
+    },
+    {
+      "from": "generate_image",
+      "rel": "needs",
+      "to": "images-key"
+    },
+    {
+      "from": "hyperframes",
+      "rel": "needs",
+      "to": "sandbox"
+    },
+    {
+      "from": "stills",
+      "rel": "needs",
+      "to": "sandbox"
+    },
+    {
+      "from": "worker",
+      "rel": "shares",
+      "to": "skills"
+    },
+    {
+      "from": "general-purpose",
+      "rel": "shares",
+      "to": "skills"
+    },
+    {
+      "from": "learning",
+      "rel": "shares",
+      "to": "skills"
+    }
+  ]
+}

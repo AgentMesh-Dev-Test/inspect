@@ -474,7 +474,7 @@ export function byLevel(findings) {
 const bySection = (findings) => Object.fromEntries(SECTIONS.map((s) => [String(s.number), findings.filter((f) => f.section === s.number).length]));
 
 /** The report as the inspection-report-v1 schema says. */
-export function buildReport({ owner, name, url, sha, checked, date, version, now, findings, held, facts, bom, osv, usage, subject = null, portability = null }) {
+export function buildReport({ owner, name, url, sha, checked, date, version, now, findings, held, facts, bom, osv, usage, subject = null, portability = null, composition = null }) {
   const by = bySection(findings);
   return {
     format: "inspection-report-v1",
@@ -488,6 +488,8 @@ export function buildReport({ owner, name, url, sha, checked, date, version, now
     findings,
     // 0.6.0: how tied it is to its platform, and what moving it would take.
     ...(portability ? { portability } : {}),
+    // 0.8.0: whether the agent's composition.json was written, and its counts, or what failed.
+    ...(composition ? { composition } : {}),
     held_back: held,
     facts,
     dependencies: { bom: "sbom.cdx.json", components: bom?.components?.length ?? 0, checked: osv?.asked ?? 0, not_checked: facts.filter((f) => f.kind === "not-checked").length },
