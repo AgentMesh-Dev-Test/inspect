@@ -191,7 +191,7 @@ test("[C2] a live piece takes out anything that looks like a credential, as the 
   });
 });
 
-test("[F5.A4] the reply opens with its header, gives section 1's findings one to a line, then the counts, and both pieces are attached", async () => {
+test("[F5.A4] the reply opens with its header, gives section 1's findings one to a line, then the counts, and its pieces are attached (0.8.0: the composition too)", async () => {
   const out = await run("repository: acme/helper\ncommit: 86d8f66", { answers: [undefined, undefined, glanceOf(["S2-004", "S2-005", "S2-006"])] });
   const lines = out.reply.split("\n");
   assert.deepEqual(lines.slice(0, 4).map((l) => l.split(":")[0]), ["repository", "commit", "findings", "held_back"]);
@@ -205,7 +205,7 @@ test("[F5.A4] the reply opens with its header, gives section 1's findings one to
     writeOutputs(job, out);
     assert.ok(existsSync(join(job, "out", "inspection.json")) && existsSync(join(job, "out", "inspection.md")) && existsSync(join(job, "out", "sbom.cdx.json")));
     const pieces = JSON.parse(readFileSync(join(job, "pieces.json"), "utf8"));
-    assert.deepEqual(pieces.map((p) => p.name), ["inspection", "inspection-md", "sbom"]);
+    assert.deepEqual(pieces.map((p) => p.name), ["inspection", "inspection-md", "sbom", "composition"]);
     // The adapter's collector (jobCollect) drops an entry that names no piece
     // and no step, or whose path leaves the job folder: until 0.2.1 every
     // entry lacked its step, and the sender got the answer with no files.

@@ -2,7 +2,7 @@
   "format": "spec-v1",
   "product": {
     "name": "inspect",
-    "version": "0.7.3",
+    "version": "0.8.0",
     "kind": "agent"
   },
   "purpose": "Inspect takes a public GitHub repository address and, optionally, a commit, reads the code at that commit without running any of it, and hands back an inspection report on what it does and how safe it is. The repository may hold an agent, or a plugin or skills for a person's own coding tool (Claude Code, Cursor, Codex and others), which runs on that person's machine with their files and their credentials. The report is a list of findings in eight sections, each finding standing on its own and citing a file and line at the commit. Its readers are the person in charge of a department's agents, deciding whether to bring in an outside agent, and an IT, security or team lead deciding whether employees may install a plugin, before anything is installed or given a credential. It judges no fit with anyone's plan, matches the agent to no catalog role and gives no bring-it-in-or-not verdict.",
@@ -1932,6 +1932,145 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F7",
+      "name": "Write the agent's Agent Composition",
+      "offering": "inspect-a-repository",
+      "does": "From the files and facts it has read, and from nothing the model says, writes the agent's Agent Composition (0.1.1-draft, https://commonagent.net/composition/): its parts (instructions, skills, files, tools, helpers) and needs (models, compute, keys), each part portable or bound, and the relationships between them. It checks the composition against the standard's published schema before writing it as composition.json beside the report, and records a failure in the report while delivering the rest.",
+      "outputs": [
+        "I28"
+      ],
+      "requirements": [
+        {
+          "id": "F7.R1",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "The agent shall carry the Agent Composition schema byte for byte at the version it writes (0.1.1-draft), recording that version, the date it was checked and its sha256, so that taking a newer one is a normal pull request.",
+          "source": {
+            "said": "Change the Inspect agent so every inspection of a repository also writes the agent's Agent Composition: a composition.json that follows the published standard (the owner, Jeff Schneider, approved this on 2026-12-05, through the coordinator). It is built from facts the scripts gather, not from the model's words; it is checked against the published schema before it is written; it goes into the inspection's export files beside the report, with no new tab and no change to any screen."
+          }
+        },
+        {
+          "id": "F7.R2",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "Every inspection of a repository shall also make a composition.json from the files and the facts the scripts read, never from the model's words, and deliver it as a piece named composition beside the report, the Markdown and the dependency list; the report, its working copy and its Markdown shall draw nothing from it, and no screen shall change.",
+          "source": {
+            "said": "Change the Inspect agent so every inspection of a repository also writes the agent's Agent Composition: a composition.json that follows the published standard (the owner, Jeff Schneider, approved this on 2026-12-05, through the coordinator). It is built from facts the scripts gather, not from the model's words; it is checked against the published schema before it is written; it goes into the inspection's export files beside the report, with no new tab and no change to any screen."
+          }
+        },
+        {
+          "id": "F7.R3",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "The composition shall name the agent by the repository's name, the commit's first seven characters as its version, its source address and its license, and shall list, by rule: the instructions file at the top; each of the agent's own skills (never one a coding assistant uses, nor one inside another skill); every file of a skill but its SKILL.md with its size in bytes and its sha256; and the agent's `has` of each skill, tool and helper and its `follows` of the instructions.",
+          "source": {
+            "said": "Change the Inspect agent so every inspection of a repository also writes the agent's Agent Composition: a composition.json that follows the published standard (the owner, Jeff Schneider, approved this on 2026-12-05, through the coordinator). It is built from facts the scripts gather, not from the model's words; it is checked against the published schema before it is written; it goes into the inspection's export files beside the report, with no new tab and no change to any screen."
+          }
+        },
+        {
+          "id": "F7.R4",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "Links between skills shall be counted as the standard counts them: every `../<skill>/<path>` in any markdown file of a skill that names another skill of the agent is one reads (the skill, the other skill and the file read, each once) and gives one builds-on for the pair of skills.",
+          "source": {
+            "said": "Change the Inspect agent so every inspection of a repository also writes the agent's Agent Composition: a composition.json that follows the published standard (the owner, Jeff Schneider, approved this on 2026-12-05, through the coordinator). It is built from facts the scripts gather, not from the model's words; it is checked against the published schema before it is written; it goes into the inspection's export files beside the report, with no new tab and no change to any screen."
+          }
+        },
+        {
+          "id": "F7.R5",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "The files kept outside the skills, under skill-binaries/<skill>/, shall each be a file part with its size and sha256 and a stores-apart from the skill; and a skills-lock.json shall give each skill it names one copied-from with its source, the release it was taken at (else the commit) and its license.",
+          "source": {
+            "said": "Change the Inspect agent so every inspection of a repository also writes the agent's Agent Composition: a composition.json that follows the published standard (the owner, Jeff Schneider, approved this on 2026-12-05, through the coordinator). It is built from facts the scripts gather, not from the model's words; it is checked against the published schema before it is written; it goes into the inspection's export files beside the report, with no new tab and no change to any screen."
+          }
+        },
+        {
+          "id": "F7.R6",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "The tools shall be the MCP servers a config file names (a [servers.x] table, listed or commented out, or a .mcp.json), and a plugin's own, as portable parts; and the code tools built in Python (StructuredTool.from_function, @tool) as parts bound to the framework the code is written for, each with the file that holds it; the helpers shall be the sub-agent entries in Python code (a dict with a name and a system_prompt, and the framework's general-purpose one), bound to the framework, with a shares of the skills where the entry names them.",
+          "source": {
+            "said": "Change the Inspect agent so every inspection of a repository also writes the agent's Agent Composition: a composition.json that follows the published standard (the owner, Jeff Schneider, approved this on 2026-12-05, through the coordinator). It is built from facts the scripts gather, not from the model's words; it is checked against the published schema before it is written; it goes into the inspection's export files beside the report, with no new tab and no change to any screen."
+          }
+        },
+        {
+          "id": "F7.R7",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "The needs shall be: a model for each role the code declares (ROLES), the ones that must see images saying so; compute from a sandbox/ recipe, naming what its Dockerfile and setup script name, which each skill that has scripts needs; and one key for each service whose credential settings the code reads (never a secret, only the service and the setting names), which a code tool needs when its own file reads one.",
+          "source": {
+            "said": "Change the Inspect agent so every inspection of a repository also writes the agent's Agent Composition: a composition.json that follows the published standard (the owner, Jeff Schneider, approved this on 2026-12-05, through the coordinator). It is built from facts the scripts gather, not from the model's words; it is checked against the published schema before it is written; it goes into the inspection's export files beside the report, with no new tab and no change to any screen."
+          }
+        },
+        {
+          "id": "F7.R8",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "Whatever the code shows that the standard has no part for (memory, channels, schedules, LangSmith) shall be recorded as a bound part under its own name, never dropped; and what Inspect cannot name (a tool or helper whose name the code does not give in a form it reads) shall be a bound part under the file and line, never left out.",
+          "source": {
+            "said": "Change the Inspect agent so every inspection of a repository also writes the agent's Agent Composition: a composition.json that follows the published standard (the owner, Jeff Schneider, approved this on 2026-12-05, through the coordinator). It is built from facts the scripts gather, not from the model's words; it is checked against the published schema before it is written; it goes into the inspection's export files beside the report, with no new tab and no change to any screen."
+          }
+        },
+        {
+          "id": "F7.R9",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "The composition shall be checked against the pinned schema, and against the three things the schema cannot check (each part id unique, each from and to a part id or the agent or skills or tools, no key part holding a secret), before it is written; a composition that fails shall not be written, the report shall say it was not written, how many things failed and the first twenty, and the rest of the report shall be delivered as usual.",
+          "source": {
+            "said": "Change the Inspect agent so every inspection of a repository also writes the agent's Agent Composition: a composition.json that follows the published standard (the owner, Jeff Schneider, approved this on 2026-12-05, through the coordinator). It is built from facts the scripts gather, not from the model's words; it is checked against the published schema before it is written; it goes into the inspection's export files beside the report, with no new tab and no change to any screen."
+          }
+        }
+      ],
+      "acceptance": [
+        {
+          "id": "F7.A1",
+          "gherkin": "Scenario: A skills agent's composition\n  Given an agent with instructions.md, two skills, one reading the other's reference and a skills-lock.json naming one upstream\n  When it is inspected\n  Then composition.json lists the instructions, both skills and every file of each with its size and sha256\n  And one builds-on and one reads for the link, and one copied-from with the upstream's release and license\n  And it validates against the published schema",
+          "checks": [
+            "F7.R1",
+            "F7.R2",
+            "F7.R3",
+            "F7.R4",
+            "F7.R5",
+            "F7.R9"
+          ]
+        },
+        {
+          "id": "F7.A2",
+          "gherkin": "Scenario: A Deep Agents agent's code\n  Given a Python agent with code tools, a sub-agent entry, model roles, a sandbox recipe and a credential setting\n  When it is inspected\n  Then its code tools and helper are bound parts, its models, compute and key are needs, and a tool that reads the setting needs the key\n  And anything with no part in the standard is a bound part under its own name",
+          "checks": [
+            "F7.R6",
+            "F7.R7",
+            "F7.R8"
+          ]
+        },
+        {
+          "id": "F7.A3",
+          "gherkin": "Scenario: A composition that fails the schema\n  Given a composition that does not validate\n  When the inspection ends\n  Then no composition.json is delivered and the report says it was not written and why\n  And the report, the Markdown and the dependency list are delivered as usual",
+          "checks": [
+            "F7.R2",
+            "F7.R9"
+          ]
+        },
+        {
+          "id": "F7.A4",
+          "gherkin": "Scenario: Nothing on any screen changes\n  Given an inspection with a composition\n  When the report, its working copy and its Markdown are made\n  Then none of them draws anything from the composition",
+          "checks": [
+            "F7.R2"
+          ]
+        }
+      ]
     }
   ],
   "interfaces": [
@@ -2168,6 +2307,13 @@
       "name": "views/report.html",
       "keep": true,
       "about": "The report's view, declared in the descriptor's views[] by its digest; its bridge methods and requests are DESCRIPTOR-UI Section 9.4's."
+    },
+    {
+      "id": "I28",
+      "kind": "file",
+      "name": "composition.json",
+      "keep": false,
+      "about": "The agent's Agent Composition (0.1.1-draft), written beside the report when it validates against the published schema."
     }
   ],
   "constraints": [

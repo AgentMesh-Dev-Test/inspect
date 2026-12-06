@@ -1,0 +1,10 @@
+{
+  "about": "A copy of the Agent Composition schema, byte for byte, at the version named here. Inspect validates every composition.json it writes against it before writing. To take a newer copy: copy the file again from the new version, set version, checked and sha256 here, run the tests, release; that is a normal pull request.",
+  "standard": "Agent Composition",
+  "version": "0.1.1-draft",
+  "published": "2026-12-05",
+  "checked": "2026-12-05",
+  "address": "https://commonagent.net/composition/schema/composition.schema.json",
+  "file": "composition.schema.json",
+  "sha256": "bff7b128f6231169bebfe49dc1e2b202849b0f59d7da4ad94e48a0bff2e9977a"
+}

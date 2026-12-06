@@ -1,6 +1,6 @@
 {
   "format": "agent-descriptor-v1",
-  "agent_version": "0.7.3",
+  "agent_version": "0.8.0",
   "name": "Inspect",
   "summary": "Reads an outside agent, plugin or skill on GitHub, without running any of it, and reports what it does and how safe it is.",
   "does": "Inspect reads an outside agent's code, or a plugin or skill for a person's coding tool (Claude Code, Cursor, Codex and others), in a public GitHub repository, at its newest commit or one you name, without running any of it, and hands back an inspection report on what it does and how safe it is: a list of findings in eight sections, each citing a file and line at the commit. For a plugin it says what it adds to the person's tools, what each hook runs on their machine, what each MCP server reaches, and its risks. It also says how tied the agent is to its platform: what it uses of it, how open each part is, how well it follows AgentMesh's portability guidance for builders, and, for each harness the organization prefers, what running it there takes and what it would lose or gain, from AgentMesh's agent platforms database, with no recommendation. Scripts read the code by rule; a model writes only the judgments, and each judgment cites the lines it rests on. It gives no verdict on bringing it in and judges no fit with anyone's plan.",
@@ -8,7 +8,7 @@
     {
       "id": "inspect-a-repository",
       "name": "Inspect a repository",
-      "does": "Inspects one public GitHub repository (an agent, a plugin or skills), at its newest commit or one you name, and hands back the inspection report, a copy of it to read, the dependency list and a short summary.",
+      "does": "Inspects one public GitHub repository (an agent, a plugin or skills), at its newest commit or one you name, and hands back the inspection report, a copy of it to read, the dependency list, the agent's Agent Composition and a short summary.",
       "inputs": [
         {
           "name": "repository",
@@ -776,6 +776,42 @@
                   }
                 }
               },
+              "composition": {
+                "type": "object",
+                "description": "0.8.0: whether the agent's composition.json (Agent Composition 0.1.1-draft) was written beside the report. standard: the version of the standard; written: whether it validated against the published schema and was delivered; file and sha256 of the delivered file and counts of what it holds when written; failures (every one counted) and failed (the first twenty) when it was not, in which case nothing else in the report is affected. No screen draws it.",
+                "required": [
+                  "standard",
+                  "written"
+                ],
+                "properties": {
+                  "standard": {
+                    "const": "0.1.1-draft"
+                  },
+                  "written": {
+                    "type": "boolean"
+                  },
+                  "file": {
+                    "const": "composition.json"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "counts": {
+                    "type": "object"
+                  },
+                  "failures": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "failed": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
               "held_back": {
                 "type": "array",
                 "items": {
@@ -1358,6 +1394,12 @@
           "when": "per_task",
           "presentation": "document",
           "about": "The same report as Markdown, for a person to read: `# Inspection of <repository>`, then `## At a glance`, then `## <section title>` for sections 2 to 8, with `## Portability` after Systems it uses, one line per finding with its level in words, its category in words and its file and line at the commit, and no finding code."
+        },
+        {
+          "name": "composition",
+          "kind": "application/json",
+          "when": "per_task",
+          "about": "The agent's Agent Composition (https://commonagent.net/composition/, version 0.1.1-draft) as composition.json: what the agent is made of (its instructions, skills and their files with size and sha256, tools, helpers, models, compute and keys, each portable or bound) and how the parts relate (follows, has, reads, builds-on, stores-apart, copied-from, needs, shares). Made by rule from the files and the facts, never by the model, and delivered only when it validates against the standard's published schema."
         }
       ],
       "how": {
