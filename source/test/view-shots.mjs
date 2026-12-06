@@ -121,7 +121,7 @@ try {
     await cdp.send("Page.navigate", { url: HOST }, page);
     for (let i = 0; i < 50 && (await inHost("document.readyState").catch(() => "")) !== "complete"; i += 1) await pause(100);
     await inHost(`window.host.start(${JSON.stringify(VIEW)}, ${JSON.stringify({ scheme: c.scheme, box: c.box })})`);
-    await inHost(`window.host.data(${JSON.stringify(text)}, ${JSON.stringify({ ...st, descriptor: DESCRIPTOR, ...(c.host_settings ? { host_settings: c.host_settings } : {}) })})`);
+    await inHost(`window.host.data(${JSON.stringify(text)}, ${JSON.stringify({ ...st, descriptor: DESCRIPTOR, ...(c.host_settings ? { host_settings: c.host_settings } : {}), ...(c.moving ? { moving: JSON.parse(readFileSync(c.moving, "utf8")) } : {}) })})`);
     await settled();
     if (c.tab) await inView(`document.getElementById(${JSON.stringify(`tab-${c.tab}`)})?.click()`);
     for (const id of c.open ?? []) await inView(`document.getElementById(${JSON.stringify(`f-${id}`)})?.querySelector(".toggle")?.click()`);

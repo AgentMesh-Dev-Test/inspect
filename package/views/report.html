@@ -379,6 +379,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rows.moving .toggle .side { justify-self: end; }
 .rows.moving .detail { padding-left: calc(var(--s) * 0.5 + 1em + 40px + var(--s) * 1.5); max-width: 90ch; gap: calc(var(--s) * 2); }
 .pick-line { max-width: 70ch; }
+.rows.moving .toggle .name { font-weight: 650; }
 .mv-summary { max-width: 76ch; }
 .mv-group h4 { margin: 0 0 calc(var(--s) * 0.75); font-size: 1em; font-weight: 700; }
 .mv-group h4 .n, .mv-name .n { color: var(--muted); font-weight: 500; font-size: 0.94em; font-variant-numeric: tabular-nums; }
@@ -1802,6 +1803,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   const DEST_STATE = { gap: ["no", "Has gaps"], swap: ["part", "Needs swaps"], fine: ["yes", "Moves as it is"], unknown: ["ask", "Not fully known"] };
   // The answers a bound part can come out as, in the order they are shown.
   const MOVE_GROUPS = [["native", "Native"], ["standard", "Standard"], ["addon", "Add-on"], ["not_known", "Not known"], ["not_in_map", "Not in the map"], ["gap", "Gap"]];
+  const plainWords = (s) => one(s).replace(/\b[a-z]+(?:_[a-z]+)+\b/g, (w) => w.replace(/_/g, " "));
   const movingOf = () => { const m = state.params?.moving; return m && typeof m === "object" && typeof m.state === "string" ? m : null; };
   // One destination's counts in one plain line.
   function movingLine(c) {
@@ -1852,11 +1854,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
     const a = it.a;
     const rows = [];
     if (["native", "standard", "addon"].includes(key)) rows.push(["Becomes", becomes(a)]);
-    if (a && one(a.differs)) rows.push(["What differs", one(a.differs)]);
-    if (a && one(a.takes)) rows.push(["What it takes", one(a.takes)]);
+    if (a && one(a.differs)) rows.push(["What differs", plainWords(a.differs)]);
+    if (a && one(a.takes)) rows.push(["What it takes", plainWords(a.takes)]);
     if (["not_known", "not_in_map", "gap"].includes(key)) {
       const why = one(it.r?.why) || one(it.p?.why);
-      if (why) rows.push(["Why", `${cap(why).replace(/[.]+$/, "")}.`]);
+      if (why) rows.push(["Why", `${cap(plainWords(why)).replace(/[.]+$/, "")}.`]);
     }
     const all = (it.r?.addon_options ?? []).filter((o) => one(o.name));
     // An add-on answer's first option is the answer itself, said once.
@@ -1868,10 +1870,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
       rows.length ? el("dl", { class: "mv-dl" }, rows.flatMap(([k, v]) => [el("dt", { text: k }), el("dd", { text: v })])) : null,
       opts.length ? el("div", { class: "mv-addons" }, el("p", { class: "mv-sub", text: key === "addon" ? "Other add-ons" : "Add-ons that could fill it" }),
         el("ul", {}, opts.map((o) => el("li", {}, el("span", { class: "mv-an", text: `${one(o.name)}${one(o.vendor) ? `, ${one(o.vendor)}` : ""}` }),
-          GRADE[o.grade] ? mark(GRADE[o.grade]) : null, one(o.takes) ? el("span", { class: "mv-at", text: ` ${one(o.takes)}` }) : null)))) : null);
+          GRADE[o.grade] ? mark(GRADE[o.grade]) : null, one(o.takes) ? el("span", { class: "mv-at", text: ` ${plainWords(o.takes)}` }) : null)))) : null);
   }
-  function drawDest(d) {
-    const name = one(d.platform?.name) || one(d.platform?.id);
+  function drawDest(d, names) {
+    const name = names.get(one(d.platform?.id)) || one(d.platform?.name) || one(d.platform?.id);
     const key = `mv:${one(d.platform?.id)}`;
     const open = state.open.has(key);
     const detailId = `d-${key}`;
@@ -1922,7 +1924,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     }
     const dests = Array.isArray(m.assessment?.destinations) ? m.assessment.destinations : [];
     if (!dests.length) { out.push(el("p", { class: "quiet", text: "Moving it hasn't been checked for this report." })); return out; }
-    out.push(el("ul", { class: "rows moving" }, dests.map(drawDest)));
+    out.push(el("ul", { class: "rows moving" }, dests.map((d) => drawDest(d, new Map((m.destinations ?? []).map((x) => [one(x.platform), one(x.name)]))))));
     if (notLine) out.push(notLine);
     return out;
   }
