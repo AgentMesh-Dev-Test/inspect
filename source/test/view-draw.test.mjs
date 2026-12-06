@@ -885,3 +885,82 @@ test("[F6.A9] while the job runs the tab shows placeholders until the reading ar
   p.data(bare);
   assert.ok(shownPanel(p.app).querySelector(".move-lead"), "a copy short of room keeps the reading drawn before");
 });
+
+// ── Moving it (0.9.0): what Migrate says moving it would take, handed in view/data's `moving` ──
+const MOVING_DONE = () => JSON.parse(readFileSync(join(ROOT, "test", "moving.fixture.json"), "utf8"));
+const movingData = (p, moving, host_settings = { preferred_harnesses: ["claude-managed-agents", "gemini-agent-runtime", "cursor"] }) => {
+  p.say({ method: "view/data", params: { name: "inspection", media_type: KIND, text: JSON.stringify(withReading(richReport(), GUIDED())), lifecycle: "draft", job_state: "completed", descriptor: descriptor(), host_settings, ...(moving ? { moving } : {}) } });
+  return shownPanel(p.app);
+};
+const onMove = (p) => { tabNamed(p.app, "Portability").click(); return shownPanel(p.app); };
+
+test("[F6.A13] 0.9.0: Moving it, done: one row for each destination, its counts in one plain line, and a word with a shape", () => {
+  const p = drawn(withReading(richReport(), GUIDED()));
+  onMove(p);
+  const panel = movingData(p, MOVING_DONE());
+  assert.deepEqual(panel.querySelectorAll("h2").map((h) => h.textContent), ["How tied it is", "Run it in", "Moving it"], "after Run it in, on the Portability tab");
+  const rows = panel.querySelector("ul.rows.moving").querySelectorAll("li.row");
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].querySelector(".name").textContent, "Claude Managed Agents");
+  assert.equal(rows[0].querySelector(".under").textContent, "848 parts move as they are; 38 need a swap; 1 not known; 1 not in the map; no gaps");
+  assert.equal(rows[0].querySelector(".mark").textContent, "Needs swaps", "a word, with a shape beside it");
+  assert.ok(rows[0].querySelector(".mark svg"), "never a word alone");
+  assert.match(rows[1].querySelector(".under").textContent, /^848 parts move as they are; 37 need a swap; 2 not known; 1 not in the map; no gaps$/);
+  assert.match(panel.querySelectorAll("p.quiet").map((x) => x.textContent).join("\n"), /Not assessed: Cursor\./, "a harness the map does not cover is said, once");
+});
+
+test("[F6.A13] 0.9.0: opening a destination shows the bound parts by answer: what each becomes, what differs, what it takes, and the add-ons", () => {
+  const p = drawn(withReading(richReport(), GUIDED()));
+  onMove(p);
+  movingData(p, MOVING_DONE());
+  const toggle = () => shownPanel(p.app).querySelector('button[data-k="mv:claude-managed-agents"]');
+  assert.equal(toggle().getAttribute("aria-expanded"), "false");
+  toggle().click();
+  assert.equal(toggle().getAttribute("aria-expanded"), "true");
+  const detail = shownPanel(p.app).querySelector(".mv-detail");
+  const heads = detail.querySelectorAll("h4").map((h) => h.textContent.replace(/\s+\d+ parts?$/, ""));
+  assert.ok(heads.length >= 2, "groups by answer");
+  const order = ["Native", "Standard", "Add-on", "Not known", "Not in the map", "Gap"];
+  assert.deepEqual(heads, order.filter((h) => heads.includes(h)), "in the order native, standard, add-on, not known, not in the map, gap");
+  assert.ok(heads.includes("Not known") && heads.includes("Not in the map"), "the part the map does not know is listed, never dropped");
+  const keys = detail.querySelectorAll("dt").map((d) => d.textContent);
+  for (const k of ["Becomes", "What differs", "What it takes"]) assert.ok(keys.includes(k), `a ${k} line`);
+  for (const mk of detail.querySelectorAll(".mv-name .mark")) assert.ok(["Exact", "Close", "Partly", "Workaround"].includes(mk.textContent) && mk.querySelector("svg"), "a grade is a word and a shape");
+  toggle().click();
+  assert.equal(shownPanel(p.app).querySelector(".mv-detail"), null, "closes again");
+});
+
+test("[F6.A13] 0.9.0: while Migrate runs there is one clear status and placeholders; a failure is one short line; none picked is one line linking to the setting; a host that says nothing gets no section", () => {
+  const p = drawn(withReading(richReport(), GUIDED()));
+  onMove(p);
+  const dests = [{ harness: "claude-managed-agents", name: "Claude Managed Agents", platform: "claude-managed-agents" }, { harness: "gemini-agent-runtime", name: "Gemini Agent Runtime", platform: "google-adk" }];
+  let panel = movingData(p, { state: "running", destinations: dests, not_assessed: [] });
+  assert.equal(panel.querySelectorAll(".mv-status").length, 1, "the status once");
+  assert.match(panel.querySelector(".mv-status .now").textContent, /^Checking what moving it takes to Claude Managed Agents and Gemini Agent Runtime$/);
+  assert.ok(panel.querySelector("ul.sk-rows"), "a placeholder, never a blank");
+  assert.equal(panel.querySelector("ul.rows.moving"), null);
+  panel = movingData(p, { state: "failed", destinations: dests, why: "it could not be sent: Migrate is paused" });
+  const line = panel.querySelector("p.mv-failed");
+  assert.equal(line.textContent.trim(), "Couldn't check what moving it takes. Run Inspect again to try once more.");
+  assert.ok(!/Migrate is paused/.test(readable(panel)), "the reason stays in the logs");
+  assert.ok(line.querySelector("svg"), "a shape with the words");
+  panel = movingData(p, { state: "none", destinations: [] }, { preferred_harnesses: [] });
+  const pick = panel.querySelector('button[data-k="pick-harnesses-moving"]');
+  assert.equal(panel.querySelector("p.pick-line").textContent.startsWith("No harnesses picked yet"), true);
+  pick.click();
+  assert.deepEqual(p.sent.filter((m) => m.method === "view/open-page").map((m) => m.params.page), ["preferred-harnesses"]);
+  panel = movingData(p, null);
+  assert.ok(!panel.querySelectorAll("h2").some((h) => h.textContent === "Moving it"), "no moving from the host, no section");
+});
+
+test("[F6.A13] 0.9.0: Moving it says nothing a person cannot use: no file, no id, no machine text, no advice; and its type is 14 px or larger", () => {
+  const p = drawn(withReading(richReport(), GUIDED()));
+  onMove(p);
+  movingData(p, MOVING_DONE());
+  shownPanel(p.app).querySelector('button[data-k="mv:claude-managed-agents"]').click();
+  shownPanel(p.app).querySelector('button[data-k="mv:google-adk"]').click();
+  const words = readable(shownPanel(p.app).querySelector("ul.rows.moving"));
+  for (const re of [/\.(py|ts|mjs|json)\b/, /:\d+\b/, /\b[0-9a-f]{40}\b/, /\{|\}/, /\brecommend/i, /\bshould\b/i, /won't/i]) assert.ok(!re.test(words), `nothing like ${re}: ${words.match(re)?.[0]}`);
+  const block = style.slice(style.indexOf("/* Moving it (0.9.0)"), style.indexOf(".toast { position: fixed;"));
+  for (const m of block.matchAll(/font-size:\s*([\d.]+)(em|px)/g)) assert.ok(m[2] === "em" ? Number(m[1]) >= 0.875 : Number(m[1]) >= 14, `type under 14 px: ${m[0]}`);
+});
