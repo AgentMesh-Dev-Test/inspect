@@ -559,7 +559,8 @@ export function portabilityCopy(p, full = true) {
     uses: (p.uses ?? []).map(({ category, title, level, outside, swap, code_files, plugin_part, needs, choices, sources }) => ({ category, title, level, outside, swap, code_files, ...(plugin_part ? { plugin_part } : {}), needs, choices, sources: sources.map(({ platform, vendor, standard, tools, rating, level: l }) => ({ platform, ...(vendor ? { vendor } : {}), ...(standard ? { standard } : {}), ...(tools ? { tools } : {}), rating, level: l, what: "" })) })),
     not_used: p.not_used, not_applicable: p.not_applicable,
     ...(p.guidance ? { guidance: p.guidance } : {}),
-    harnesses: (p.harnesses ?? []).map(({ harness, name, vendor, kind, house_stack, takes, lines }) => ({ harness, name, vendor, kind, ...(house_stack ? { house_stack } : {}), takes, lines: lines.map(({ capability, title, state }) => ({ capability, title, state, says: "" })) })),
+    needs: p.needs,
+    harnesses: (p.harnesses ?? []).map(({ harness, name, vendor, kind, house_stack, takes, fit, lines }) => ({ harness, name, vendor, kind, ...(house_stack ? { house_stack } : {}), takes, ...(fit ? { fit: { verdict: fit.verdict, says: "", needs: fit.needs.map(({ kind: k, name: n, version, state, how }) => ({ kind: k, name: n, ...(version ? { version } : {}), how, state, says: "" })), port_to: fit.port_to } } : {}), lines: lines.map(({ capability, title, state }) => ({ capability, title, state, says: "" })) })),
     words_left_out: true,
   };
   const noEvidence = (x) => { const { evidence, ...rest } = x; return rest; };
@@ -567,7 +568,7 @@ export function portabilityCopy(p, full = true) {
     ...p,
     built_on: { ...p.built_on, platforms: (p.built_on?.platforms ?? []).map(noEvidence) },
     uses: (p.uses ?? []).map((r) => ({ ...r, sources: r.sources.map((s) => { const x = noEvidence(s); if (!full) delete x.note; return x; }) })),
-    harnesses: (p.harnesses ?? []).map((h) => ({ ...h, lines: h.lines.map((l) => (full ? l : { ...l, says: "" })) })),
+    harnesses: (p.harnesses ?? []).map((h) => ({ ...h, ...(h.fit && !full ? { fit: { ...h.fit, says: "", needs: h.fit.needs.map((n) => ({ ...n, says: "" })) } } : {}), lines: h.lines.map((l) => (full ? l : { ...l, says: "" })) })),
     ...(full ? {} : { words_left_out: true }),
   };
 }
@@ -814,12 +815,18 @@ export function portabilityMarkdown(r) {
   for (const h of p.harnesses ?? []) {
     out.push(`#### ${mdText(h.name)}${h.house_stack ? " (AgentMesh's House Stack runs agents in it)" : ""}`, "");
     out.push(`- What it takes: ${mdText(sentence(h.takes))}`);
+    if (h.fit) {
+      out.push(`- Runs ${FIT_WORDS[h.fit.verdict] ?? h.fit.verdict}: ${mdText(sentence(h.fit.says))}`);
+      for (const n of h.fit.needs) out.push(`  - ${FIT_STATE_WORDS[n.state] ?? n.state}, ${mdText(n.kind)} **${mdText(n.name)}${n.version ? ` ${mdText(n.version)}` : ""}**: ${mdText(sentence(n.says))}`);
+    }
     for (const l of h.lines) out.push(`- ${HARNESS_STATE_WORDS[l.state] ?? l.state}, **${mdText(l.title.toLowerCase())}**: ${mdText(sentence(l.says))}`);
     out.push("");
   }
   out.push(`From the agent platforms database at AgentMesh commit ${String(p.database?.commit ?? "").slice(0, 7)}, checked ${p.database?.checked ?? "on an unknown date"}. Every rating and description of a platform or a harness is the database's, from the maker's own documentation.`, "");
   return out;
 }
+const FIT_WORDS = { "as-is": "as it is", container: "unchanged in a container", port: "only with a port", unknown: "in a way not known" };
+const FIT_STATE_WORDS = { met: "There", machine: "On the computer", installable: "Installable", container: "Container only", missing: "Missing", unknown: "Not known" };
 const CATEGORY_TITLES = { tracing: "Tracing and telemetry", evaluations: "Evaluations", "prompt-management": "Prompt management", "keys-and-secrets": "Keys and secrets", "memory-and-state": "Memory and saved state", "human-approval": "Human approval steps", deployment: "Deployment and scaling", sandboxes: "Sandboxes and code execution", "tool-connections": "Tool connections", "agent-to-agent": "Agent-to-agent", "identity-and-access": "Identity and access", packaging: "Packaging" };
 
 /** The reply: a header of named fields, section 1's findings, the counts. */

@@ -6,6 +6,7 @@
   "kind": "cloud-runtime",
   "summary": "LangSmith Agent Server is LangChain's hosted runtime that runs LangGraph agents as a service with assistants, threads, runs and cron jobs, persistence and a task queue, on LangSmith Cloud, hybrid or self-hosted setups.",
   "platform": "langchain",
+  "key_header": "x-api-key",
   "plugin_formats": [],
   "documentation": [
     "https://docs.langchain.com/",
@@ -72,6 +73,72 @@
         { "url": "https://docs.langchain.com/langsmith/sandboxes", "title": "LangSmith Sandboxes" }
       ],
       "checked": "2026-11-27"
+    }
+  },
+  "runs": {
+    "place": {
+      "value": "managed",
+      "what": "The Agent Server runs the application from an image built from its code, as API servers and queue workers.",
+      "sources": [
+        {
+          "url": "https://docs.langchain.com/langsmith/agent-server",
+          "title": "Agent Server"
+        }
+      ],
+      "checked": "2026-12-07"
+    },
+    "runtimes": {
+      "support": "yes",
+      "what": "An application is Python (requirements.txt or pyproject.toml) or JavaScript (package.json); the documentation names no versions.",
+      "sources": [
+        {
+          "url": "https://docs.langchain.com/langsmith/agent-server",
+          "title": "Agent Server"
+        },
+        {
+          "url": "https://docs.langchain.com/langsmith/application-structure",
+          "title": "Application structure"
+        }
+      ],
+      "checked": "2026-12-07",
+      "available": [
+        {
+          "name": "python"
+        },
+        {
+          "name": "node"
+        }
+      ]
+    },
+    "binaries": {
+      "support": "partial",
+      "what": "Any additional binaries or system libraries can be added to the image with the dockerfile_lines key.",
+      "sources": [
+        {
+          "url": "https://docs.langchain.com/langsmith/application-structure",
+          "title": "Application structure"
+        }
+      ],
+      "checked": "2026-12-07",
+      "available": [],
+      "install": [
+        "dockerfile_lines"
+      ]
+    },
+    "container": {
+      "support": "partial",
+      "what": "The image is built from the application and its Dockerfile can be customized; the pages read do not say a ready-made image of the agent's own is accepted.",
+      "sources": [
+        {
+          "url": "https://docs.langchain.com/langsmith/agent-server",
+          "title": "Agent Server"
+        },
+        {
+          "url": "https://docs.langchain.com/langsmith/application-structure",
+          "title": "Application structure"
+        }
+      ],
+      "checked": "2026-12-07"
     }
   }
 }

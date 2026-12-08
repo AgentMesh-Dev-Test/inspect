@@ -72,5 +72,24 @@
       ],
       "checked": "2026-11-27"
     }
+  },
+  "runs": {
+    "place": {
+      "value": "person-machine",
+      "what": "Claude Code runs on the person's own computer, and what a plugin runs (its skills' scripts, hooks and MCP servers) it runs as that person, so the programs and runtimes are the ones installed on that computer.",
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/plugins/overview",
+          "title": "Plugins overview"
+        }
+      ],
+      "checked": "2026-12-07"
+    },
+    "container": {
+      "support": "unknown",
+      "what": "Not found in Anthropic's documentation.",
+      "sources": [],
+      "checked": "2026-12-07"
+    }
   }
 }

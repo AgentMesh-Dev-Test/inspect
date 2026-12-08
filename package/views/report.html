@@ -363,6 +363,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .run-head h3 { margin: 0; color: var(--text); font-size: 1.1em; font-weight: 700; letter-spacing: 0; }
 .run-head .tag { display: block; color: var(--muted); font-size: 0.94em; font-weight: 500; }
 .run .takes { line-height: 1.5; }
+.fit { display: grid; gap: calc(var(--s) * 0.6); }
+.fit .port { line-height: 1.5; color: var(--text); }
+.fit .needs { display: grid; gap: calc(var(--s) * 0.45); }
+.fit .need { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: calc(var(--s) * 1); align-items: baseline; line-height: 1.45; }
 .run ul { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--s) * 0.45); }
 .run li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: calc(var(--s) * 1); align-items: baseline; }
 .run li .ref { justify-self: start; text-align: left; }
@@ -371,6 +375,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .change { margin-top: calc(var(--s) * 1); }
 @media (max-width: 640px) {
   .run { padding: calc(var(--s) * 1.25); }
+  .fit .need { grid-template-columns: minmax(0, 1fr); gap: calc(var(--s) * 0.2); }
 }
 
 /* Portability (0.10.0): drawers, pills and the coupling level. Every signal
@@ -1758,6 +1763,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   const CAT = { tracing: "Tracing and telemetry", evaluations: "Evaluations", "prompt-management": "Prompt management", "keys-and-secrets": "Keys and secrets", "memory-and-state": "Memory and saved state", "human-approval": "Human approval steps", deployment: "Deployment and scaling", sandboxes: "Sandboxes and code execution", "tool-connections": "Tool connections", "agent-to-agent": "Agent-to-agent", "identity-and-access": "Identity and access", packaging: "Packaging" };
   const GUIDE = { followed: ["yes", "Followed"], missing: ["no", "Missing"], unknown: ["ask", "Not known"], "not-applicable": ["nothing", "Doesn't apply"] };
   const RUN = { kept: ["yes", "Kept"], gained: ["plus", "Gained"], partly: ["part", "Partly"], lost: ["no", "Lost"], unknown: ["ask", "Not known"] };
+  // 0.11.0: what the agent needs to run against what the harness runs: the verdict, then each need. A word and a shape for each.
+  const FIT = { "as-is": ["ok", "yes", "Runs as it is"], container: ["tm", "medium", "Runs in a container"], port: ["th", "critical", "Needs a port"], unknown: ["unk", "ask", "Not known"] };
+  const NEED = { met: ["yes", "There"], machine: ["yes", "Your computer"], installable: ["part", "Install step"], container: ["medium", "Container only"], missing: ["no", "Missing"], unknown: ["ask", "Not known"] };
+  const NEED_ORDER = ["missing", "container", "installable", "unknown", "machine", "met"];
   const RUN_ORDER = ["lost", "partly", "unknown", "gained", "kept"];
   const factBadge = ([sh, w], dim = false) => el("span", { class: `lv fact${dim ? " dim" : ""}` }, shape(sh), el("span", { class: "word", text: w }));
   const mark = ([sh, w], dim = false) => el("span", { class: `mark${dim ? " dim" : ""}` }, shape(sh), el("span", { text: w }));
@@ -1964,6 +1973,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
     return el("section", { class: "run", "aria-label": one(h.name) },
       el("div", { class: "run-head" }, systemIcon(/^(Claude|Gemini|ChatGPT|Microsoft|Agents API)/.test(one(h.name)) ? one(h.vendor) || one(h.name) : one(h.name)),
         el("div", {}, el("h3", { text: one(h.name) }), h.house_stack ? el("span", { class: "tag", text: "Runs agents in AgentMesh's House Stack" }) : null)),
+      h.fit && FIT[h.fit.verdict] ? el("div", { class: "fit" }, pill(...FIT[h.fit.verdict]),
+        h.fit.verdict === "port" && (h.fit.port_to ?? []).length ? el("p", { class: "port", text: `Rewrite it in ${andList(h.fit.port_to.map((x) => `${one(x.framework)}${(x.languages ?? []).length ? ` (${andList(x.languages.map((l) => one(l)))})` : ""}`))}.` }) : null,
+        (h.fit.needs ?? []).length ? el("div", { class: "needs" }, [...h.fit.needs].sort((a, z) => NEED_ORDER.indexOf(a.state) - NEED_ORDER.indexOf(z.state)).map((n) => el("div", { class: "need" }, mark(NEED[n.state] ?? NEED.unknown), el("span", { text: one(n.says) })))) : null) : null,
       saidAbove ? null : el("p", { class: "takes", text: `${one(h.takes).replace(/[.]$/, "")}.` }),
       lines.length ? el("ul", {}, lines.map((l) => el("li", {}, mark(RUN[l.state] ?? RUN.unknown),
         el("button", { class: "ref", type: "button", "data-k": `run:${h.harness}:${l.capability}`, onclick: (e) => openViewer(runCell(p, h, l), e.currentTarget) }, l.title)))) : null);

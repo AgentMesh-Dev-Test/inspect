@@ -85,6 +85,10 @@ An entry that groups several products rates the strongest provision across them,
 
 Each harness entry rates seven capabilities: `skills` (Agent Skills), `mcp` (tool servers), `plugins` (and `plugin_formats`, the formats it installs), `hooks`, `a2a`, `scheduled-work` and `sandboxes`. A cell holds `support` (yes, partial, no or unknown), `what` (one short sentence), `sources` (the maker's own documentation, each page opened on the date checked) and `checked`. `unknown` means not found in the documentation, never a guess; every other value cites a source under the entry's `documentation` prefixes. As for platforms, a maker's preview or beta label does not lower `support`; `what` says so, and `partial` is kept for a capability only part of which is offered.
 
+## What a harness runs (runs)
+
+A harness entry may also say what it can run of an agent's own needs, so Inspect can tell, for each agent, whether it runs there as it is, runs unchanged in a container, or needs a port. `runs` holds `place` (person-machine: the programs and runtimes are the ones on the person's computer; managed: the vendor's hosted service provides them; unknown), `runtimes` (a cell, with `available`: each runtime's name in lower case and the versions the documentation names), `binaries` (a cell, with `available`: the programs ready, and `install`: the package managers a setup can add more with) and `container` (a cell: whether a container of the agent's own is accepted). The cells follow the same rules as `supports`: a source under the entry's `documentation` and a date for everything but `unknown`. A harness with no `runs`, or a need it does not name, is read as not known, never as no.
+
 ## Adding or re-checking a platform
 
 1. Copy an existing file in `platforms/` to `platforms/<id>.json` and set `id`, `vendor`, `name`, `summary`, `products` and `documentation`.

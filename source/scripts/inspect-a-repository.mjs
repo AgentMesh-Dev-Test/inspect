@@ -55,11 +55,12 @@ import { stepLine } from "./lists.mjs";
 import { admit, askerOf } from "./limits.mjs";
 import { loadedSkills, pickPlugin, pluginFacts, scopeOf, shapeOf, subjectOf } from "./plugin-facts.mjs";
 import { loadDatabase, platformUses, readingOf } from "./platforms.mjs";
+import { agentNeeds } from "./runtime-fit.mjs";
 import { guidanceOf } from "./guidance.mjs";
 import { applyGroups, applySingleProvider, groupFindings, modelProvider } from "./needs.mjs";
 import { composeChecked, licenseOf, PIECE as COMPOSITION_PIECE, PIECE_MEDIA_TYPE, STANDARD as COMPOSITION_STANDARD } from "./composition.mjs";
 
-export const VERSION = "0.8.0";
+export const VERSION = "0.11.0";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
@@ -163,8 +164,14 @@ export async function inspect({ text, workDir, env = process.env, fetchImpl = fe
     }
     for (const u of found.uses) u.fact = add("platform-use", { file: u.file, line: u.line }, { platform: u.platform, category: u.category, evidence: u.kind, value: u.value }).id;
     for (const s of found.standards) s.fact = add("standard-use", { file: s.file, line: s.line }, { standard: s.standard, category: s.category, evidence: s.kind, value: s.value }).id;
+    // 0.11.0: what it needs to run: its declared runtime requirements, else what its code shows.
+    const reqFile = files.filter((f) => f.split("/").pop() === "agent-runtime-requirements.json").sort((a, z) => a.split("/").length - z.split("/").length || a.localeCompare(z))[0] ?? null;
+    let declared = null;
+    if (reqFile) { try { declared = JSON.parse(read(reqFile)); } catch { declared = null; } }
+    const langFacts = facts.filter((f) => f.kind === "language").map((f) => f.data);
+    const needs = agentNeeds({ declared, file: declared ? reqFile : null, mainLanguage: langFacts.find((l) => ["Python", "TypeScript", "JavaScript", "C#", "Go", "Java"].includes(l.language))?.language ?? null, probes: facts.filter((f) => f.kind === "probe") });
     const portability = readingOf({
-      found, db, frameworks: frameworkFacts.map((f) => f.data), subject,
+      found, db, needs, frameworks: frameworkFacts.map((f) => f.data), subject,
       ownCode: facts.find((f) => f.kind === "own-code")?.data ?? null,
       languages: facts.filter((f) => f.kind === "language").map((f) => f.data),
       schedules: files.some((f) => f.split("/").pop() === "schedules.json"),
