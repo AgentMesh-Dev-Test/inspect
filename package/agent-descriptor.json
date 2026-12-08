@@ -1,6 +1,6 @@
 {
   "format": "agent-descriptor-v1",
-  "agent_version": "0.10.0",
+  "agent_version": "0.11.0",
   "name": "Inspect",
   "summary": "Reads an outside agent, plugin or skill on GitHub, without running any of it, and reports what it does and how safe it is.",
   "does": "Inspect reads an outside agent's code, or a plugin or skill for a person's coding tool (Claude Code, Cursor, Codex and others), in a public GitHub repository, at its newest commit or one you name, without running any of it, and hands back an inspection report on what it does and how safe it is: a list of findings in eight sections, each citing a file and line at the commit. For a plugin it says what it adds to the person's tools, what each hook runs on their machine, what each MCP server reaches, and its risks. It also says how tied the agent is to its platform: what it uses of it, how open each part is, how well it follows AgentMesh's portability guidance for builders, and, for each harness the organization prefers, what running it there takes and what it would lose or gain, from AgentMesh's agent platforms database, with no recommendation. Scripts read the code by rule; a model writes only the judgments, and each judgment cites the lines it rests on. It gives no verdict on bringing it in and judges no fit with anyone's plan.",
@@ -687,6 +687,101 @@
                               }
                             }
                           }
+                        },
+                        "fit": {
+                          "type": "object",
+                          "description": "0.11.0: what the agent needs to run, set against what this harness can run, by rule from the database's `runs` and the agent's agent-runtime-requirements.json (or what its code shows). verdict: as-is (runs as it is), container (runs unchanged in a custom container the harness accepts), port (would have to be rewritten into port_to) or unknown (the database does not say; never read as no). needs: each runtime and program the agent needs, and where it stands there.",
+                          "required": [
+                            "verdict",
+                            "says",
+                            "needs",
+                            "port_to"
+                          ],
+                          "properties": {
+                            "verdict": {
+                              "enum": [
+                                "as-is",
+                                "container",
+                                "port",
+                                "unknown"
+                              ]
+                            },
+                            "says": {
+                              "type": "string"
+                            },
+                            "needs": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "required": [
+                                  "kind",
+                                  "name",
+                                  "state",
+                                  "says"
+                                ],
+                                "properties": {
+                                  "kind": {
+                                    "enum": [
+                                      "runtime",
+                                      "program"
+                                    ]
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "version": {
+                                    "type": "string"
+                                  },
+                                  "how": {
+                                    "enum": [
+                                      "declared",
+                                      "inferred"
+                                    ]
+                                  },
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "purpose": {
+                                    "type": "string"
+                                  },
+                                  "state": {
+                                    "enum": [
+                                      "met",
+                                      "machine",
+                                      "installable",
+                                      "container",
+                                      "missing",
+                                      "unknown"
+                                    ],
+                                    "description": "met: the harness has it. machine: it runs on the person's own computer, which has to have it. installable: not ready, but its setup can install it. container: only in a custom container. missing: not there and no way to add it. unknown: the database does not say."
+                                  },
+                                  "says": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            },
+                            "port_to": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "required": [
+                                  "framework"
+                                ],
+                                "properties": {
+                                  "framework": {
+                                    "type": "string"
+                                  },
+                                  "languages": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
                         }
                       }
                     }
@@ -771,6 +866,78 @@
                       },
                       "of": {
                         "type": "integer"
+                      }
+                    }
+                  },
+                  "needs": {
+                    "type": "object",
+                    "description": "0.11.0: what the agent needs to run. source: declared (its agent-runtime-requirements.json, named in from), inferred (its language and the programs its code looks for) or none.",
+                    "required": [
+                      "source",
+                      "runtimes",
+                      "programs"
+                    ],
+                    "properties": {
+                      "source": {
+                        "enum": [
+                          "declared",
+                          "inferred",
+                          "none"
+                        ]
+                      },
+                      "from": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "runtimes": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "name",
+                            "how"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "version": {
+                              "type": "string"
+                            },
+                            "how": {
+                              "enum": [
+                                "declared",
+                                "inferred"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "programs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "required": [
+                            "name",
+                            "how"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string"
+                            },
+                            "purpose": {
+                              "type": "string"
+                            },
+                            "how": {
+                              "enum": [
+                                "declared",
+                                "inferred"
+                              ]
+                            }
+                          }
+                        }
                       }
                     }
                   }
@@ -1483,7 +1650,7 @@
         "output": "inspection"
       },
       "file": "views/report.html",
-      "digest": "sha256:263c1740f171cac296614de4086bcb3e7d97461869897dedc61a4229aabda59c",
+      "digest": "sha256:35222e14dc87943163aff6ab62f5f62a1c7bea3952bceee1c782e8841fbafb92",
       "requests": [
         "resize",
         "copy-text",

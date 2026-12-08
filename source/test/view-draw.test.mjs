@@ -1017,3 +1017,26 @@ test("[F6.A13] 0.9.0: Moving it says nothing a person cannot use: no file, no id
   const block = style.slice(style.indexOf("/* Portability (0.10.0)"), style.indexOf(".toast { position: fixed;"));
   for (const m of block.matchAll(/font-size:\s*([\d.]+)(em|px)/g)) assert.ok(m[2] === "em" ? Number(m[1]) >= 0.875 : Number(m[1]) >= 14, `type under 14 px: ${m[0]}`);
 });
+
+test("[F6.A15] 0.11.0: each Run it in card opens on its verdict, a word and a shape, then the need that fails first, and a port names what it would be rewritten in", () => {
+  const reading = moveReading();
+  const need = (kind, name, state, says, version) => ({ kind, name, ...(version ? { version } : {}), how: "declared", state, says });
+  reading.harnesses = [
+    { harness: "claude-managed-agents", name: "Claude Managed Agents", vendor: "Anthropic", kind: "cloud-runtime", takes: "Its skills load as they are", lines: [], fit: { verdict: "as-is", says: "Runs as it is.", needs: [need("runtime", "node", "met", "Node.js >=22 is there (20, 21 and 22).", ">=22")], port_to: [] } },
+    { harness: "gemini-agent-runtime", name: "Agent Runtime on Gemini Enterprise Agent Platform", vendor: "Google", kind: "cloud-runtime", takes: "Not known whether its skills load there", lines: [], fit: { verdict: "container", says: "Runs unchanged in a container.", needs: [need("runtime", "node", "container", "Node.js >=22: available only in a custom container.", ">=22"), need("program", "pdftohtml", "met", "pdftohtml is there.")], port_to: [] } },
+    { harness: "langsmith-agent-server", name: "LangSmith Agent Server", vendor: "LangChain", kind: "cloud-runtime", takes: "Its skills do not load there", lines: [], fit: { verdict: "port", says: "Needs a port.", needs: [need("runtime", "node", "missing", "Node.js >=22: not among its runtimes.", ">=22")], port_to: [{ framework: "LangGraph", languages: ["python", "typescript"] }] } },
+    { harness: "opencode", name: "opencode", vendor: "opencode", kind: "harness", takes: "Its skills load as they are", lines: [], fit: { verdict: "unknown", says: "Not known.", needs: [], port_to: [] } },
+  ];
+  const p = drawn(withReading(richReport(), reading));
+  tabNamed(p.app, "Portability").click();
+  hostData(p, withReading(richReport(), reading), { preferred_harnesses: ["claude-managed-agents", "gemini-agent-runtime", "langsmith-agent-server", "opencode"] });
+  const cards = shownPanel(p.app).querySelectorAll("section.run");
+  assert.deepEqual(cards.map((c) => c.querySelector(".pill").textContent), ["Runs as it is", "Runs in a container", "Needs a port", "Not known"], "a word for each verdict, with its shape in the pill");
+  assert.equal(cards.every((c) => c.querySelector(".pill svg")), true, "and a shape");
+  const gem = cards[1].querySelectorAll(".need").map((n) => n.textContent);
+  assert.deepEqual(gem[0].startsWith("Container only"), true, "the need that fails comes first");
+  assert.match(gem[0], /Node\.js >=22: available only in a custom container\./);
+  assert.match(cards[2].querySelector(".port").textContent, /^Rewrite it in LangGraph \(python and typescript\)\.$/);
+  assert.equal(cards[3].querySelectorAll(".need").length, 0, "no needs to say when the database does not say");
+  assert.ok(/\.fit \.need[^}]*line-height/.test(style));
+});

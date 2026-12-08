@@ -75,5 +75,48 @@
       ],
       "checked": "2026-11-27"
     }
+  },
+  "runs": {
+    "place": {
+      "value": "managed",
+      "what": "Agent Runtime hosts the agent as a managed service on Google Cloud.",
+      "sources": [
+        {
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime",
+          "title": "Agent Runtime"
+        }
+      ],
+      "checked": "2026-12-07"
+    },
+    "runtimes": {
+      "support": "partial",
+      "what": "Google's ADK tooling deploys Python agents with the adk command and Go agents with adkgo; any other language runs only as a container that follows the runtime contract, and no language versions are named.",
+      "sources": [
+        {
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime",
+          "title": "Agent Runtime"
+        }
+      ],
+      "checked": "2026-12-07",
+      "available": [
+        {
+          "name": "python"
+        },
+        {
+          "name": "go"
+        }
+      ]
+    },
+    "container": {
+      "support": "yes",
+      "what": "Agent Runtime deploys agents written in any programming language and framework as long as the application can be containerized and follows the runtime contract; a prebuilt image from Artifact Registry, or a Dockerfile it builds, is accepted.",
+      "sources": [
+        {
+          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime",
+          "title": "Agent Runtime"
+        }
+      ],
+      "checked": "2026-12-07"
+    }
   }
 }

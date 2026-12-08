@@ -30,6 +30,7 @@
 //
 //   needs: node >= 22. Reads only its own copy of the database.
 //   import { loadDatabase, platformUses, readingOf, CATEGORY_KEYS } from "./platforms.mjs"
+import { agentNeeds, runtimeFit } from "./runtime-fit.mjs";
 import { readdirSync, readFileSync } from "node:fs";
 import { posix } from "node:path";
 import { linesOf } from "./codebase.mjs";
@@ -606,7 +607,7 @@ const filesWord = (n) => (n === 1 ? "one file" : `${n.toLocaleString("en-US")} f
  * language facts' data; `subject` a plugin's or skills' subject (absent for
  * an agent) and `pluginParts` its hooks, commands and sub-agents, as facts.
  */
-export function readingOf({ found, db, frameworks = [], ownCode = null, languages = [], subject = null, pluginParts = {}, schedules = false }) {
+export function readingOf({ found, db, frameworks = [], ownCode = null, languages = [], subject = null, pluginParts = {}, schedules = false, needs = null }) {
   const byId = new Map(db.platforms.map((p) => [p.id, p]));
   const title = (key) => db.categories.find((c) => c.key === key)?.title ?? key;
   // The agent's language: that of the files that import the platform it is
@@ -693,7 +694,8 @@ export function readingOf({ found, db, frameworks = [], ownCode = null, language
   // 0.7.0: Run it in, one reading per harness of the catalogue; the
   // organization's preferred harnesses pick which are shown (the host says
   // which, the view filters). AgentMesh is not a harness.
-  const harnesses = harnessReadings({ db, rows, builtOn, primary, subject, pluginParts, ownCode, mainLanguage, found, schedules, byId });
+  const needsOf = needs ?? agentNeeds({ mainLanguage });
+  const harnesses = harnessReadings({ db, rows, builtOn, primary, subject, pluginParts, ownCode, mainLanguage, found, schedules, byId, needs: needsOf });
   return {
     database: { repository: db.pinned.repository, path: db.pinned.path, commit: db.pinned.commit, checked: db.checked, platforms: db.platforms.length, harnesses: (db.harnesses ?? []).length },
     built_on: {
@@ -701,7 +703,9 @@ export function readingOf({ found, db, frameworks = [], ownCode = null, language
       frameworks: names, language: mainLanguage,
       ...(subject ? { tools: subject.tools ?? [], also_for: subject.also_for ?? [], kind: subject.kind } : {}),
     },
-    uses: rows, not_used: notUsed, not_applicable: notApplicable, harnesses,
+    uses: rows, not_used: notUsed, not_applicable: notApplicable,
+    needs: { source: needsOf.source, from: needsOf.from, runtimes: needsOf.runtimes.map(({ name, version, how }) => ({ name, ...(version ? { version } : {}), how })), programs: needsOf.programs.map(({ name, purpose, how }) => ({ name, ...(purpose ? { purpose } : {}), how })) },
+    harnesses,
   };
 }
 
@@ -720,7 +724,7 @@ const STATE_OF = { yes: "kept", partial: "partly", no: "lost", unknown: "unknown
  * (the subject gets it today from its vendor's own service, and the harness
  * provides it itself). `takes` says what running it there takes, by rule.
  */
-export function harnessReadings({ db, rows, builtOn = [], primary = null, subject = null, pluginParts = {}, ownCode = null, mainLanguage = null, found = { standards: [] }, schedules = false, byId = new Map() }) {
+export function harnessReadings({ db, rows, builtOn = [], primary = null, subject = null, pluginParts = {}, ownCode = null, mainLanguage = null, found = { standards: [] }, schedules = false, byId = new Map(), needs = null }) {
   const row = (cat) => rows.find((r) => r.category === cat && !r.plugin_part);
   const skillsUsed = found.standards.some((x) => x.standard === "Agent Skills") || (subject?.skills ?? 0) > 0;
   const pluginsUsed = subject?.kind === "plugin" || found.standards.some((x) => x.standard === "Agent Plugins 1.0.0");
@@ -740,6 +744,7 @@ export function harnessReadings({ db, rows, builtOn = [], primary = null, subjec
   const family = (l) => { const t = String(l ?? "").toLowerCase(); return t === "typescript" || t === "javascript" ? "javascript" : t === "c#" ? "csharp" : t; };
   const pluginFits = (h) => (h.plugin_formats ?? []).some((f) => tools.includes(f)) || ((h.plugin_formats ?? []).includes("Agent Plugins 1.0.0") && found.standards.some((x) => x.standard === "Agent Plugins 1.0.0"));
   const out = [];
+  const needsOf = needs ?? agentNeeds({ mainLanguage });
   for (const h of db.harnesses ?? []) {
     const sup = (cap) => h.supports?.[cap]?.support ?? "unknown";
     const lines = [];
@@ -789,7 +794,16 @@ export function harnessReadings({ db, rows, builtOn = [], primary = null, subjec
       else if (mcp === "yes" || mcp === "partial") takes = `${Code}runs as a tool server${skillsUsed && sup("skills") === "yes" ? "; its skills load as they are" : ""}`;
       else takes = mcp === "no" ? `${Code}has no way in: no tool servers there` : `Not known how ${code}would run there`;
     }
-    out.push({ harness: h.id, name: h.name, vendor: h.vendor, kind: h.kind, ...(h.house_stack ? { house_stack: true } : {}), ...(h.platform ? { platform: h.platform } : {}), checked: h.checked ?? null, takes, lines });
+    // 0.11.0: what the agent needs to run, set against what the harness can run.
+    const skillsWords = { yes: ["yes", ""], partial: ["partly", "its skills load there only in part"], no: ["no", "its skills do not load there"], unknown: ["unknown", "it is not known whether its skills load there"] };
+    let packaging;
+    if (subject?.kind === "plugin" && pluginFits(h)) packaging = { fits: "yes", what: "" };
+    else if (skillsUsed || subject) { const [fits, what] = skillsWords[sup("skills")] ?? skillsWords.unknown; packaging = { fits, what }; }
+    else if (h.kind === "cloud-runtime" && h.platform && h.platform === primary) packaging = { fits: "yes", what: "" };
+    else packaging = { fits: "no", what: h.kind === "cloud-runtime" ? "its own code is written for another platform" : "its own program is not something a harness loads" };
+    const targets = h.kind === "cloud-runtime" ? [...(h.platform ? byId.get(h.platform)?.products ?? [] : [])].filter((x) => x.kind === "framework").map((x) => ({ name: x.name, languages: x.languages ?? [] })) : [{ name: "Agent Skills", languages: [] }, { name: "an MCP tool server", languages: [] }];
+    const fit = runtimeFit({ h, needs: needsOf, packaging, frameworks: targets });
+    out.push({ harness: h.id, name: h.name, vendor: h.vendor, kind: h.kind, ...(h.house_stack ? { house_stack: true } : {}), ...(h.platform ? { platform: h.platform } : {}), checked: h.checked ?? null, takes, fit, lines });
   }
   return out;
 }

@@ -66,5 +66,125 @@
       ],
       "checked": "2026-11-27"
     }
+  },
+  "runs": {
+    "place": {
+      "value": "managed",
+      "what": "Each session runs in its own fresh Linux container on Anthropic-managed infrastructure (Ubuntu 24.04, up to 8 GB of memory and 10 GB of disk).",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference",
+          "title": "Cloud sandbox reference"
+        }
+      ],
+      "checked": "2026-12-07"
+    },
+    "runtimes": {
+      "support": "yes",
+      "what": "The cloud sandbox comes with Python 3.10 to 3.13, Node.js 20, 21 and 22 (22 the default), Go 1.24 and 1.25, Rust stable, Java OpenJDK 21, Ruby 3.1 to 3.3, PHP 8.3 and C/C++.",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference",
+          "title": "Cloud sandbox reference"
+        }
+      ],
+      "checked": "2026-12-07",
+      "available": [
+        {
+          "name": "python",
+          "versions": [
+            "3.10",
+            "3.11",
+            "3.12",
+            "3.13"
+          ]
+        },
+        {
+          "name": "node",
+          "versions": [
+            "20",
+            "21",
+            "22"
+          ]
+        },
+        {
+          "name": "go",
+          "versions": [
+            "1.24",
+            "1.25"
+          ]
+        },
+        {
+          "name": "rust"
+        },
+        {
+          "name": "java",
+          "versions": [
+            "21"
+          ]
+        },
+        {
+          "name": "ruby",
+          "versions": [
+            "3.1",
+            "3.2",
+            "3.3"
+          ]
+        },
+        {
+          "name": "php",
+          "versions": [
+            "8.3"
+          ]
+        }
+      ]
+    },
+    "binaries": {
+      "support": "yes",
+      "what": "The sandbox has git, curl, wget, jq, ffmpeg, pandoc, ImageMagick, tesseract, qpdf and the Poppler tools pdftotext and pdftoppm ready, and an environment can install more with apt, pip, npm, cargo, gem and go.",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference",
+          "title": "Cloud sandbox reference"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/managed-agents/environments",
+          "title": "Cloud environment setup"
+        }
+      ],
+      "checked": "2026-12-07",
+      "available": [
+        "git",
+        "curl",
+        "wget",
+        "jq",
+        "yq",
+        "ffmpeg",
+        "pandoc",
+        "convert",
+        "identify",
+        "tesseract",
+        "qpdf",
+        "pdftotext",
+        "pdftoppm",
+        "make",
+        "cmake",
+        "rg"
+      ],
+      "install": [
+        "apt",
+        "pip",
+        "npm",
+        "cargo",
+        "gem",
+        "go"
+      ]
+    },
+    "container": {
+      "support": "unknown",
+      "what": "Not found in Anthropic's documentation: a cloud environment is configured with packages and networking, and the pages read name no custom image.",
+      "sources": [],
+      "checked": "2026-12-07"
+    }
   }
 }

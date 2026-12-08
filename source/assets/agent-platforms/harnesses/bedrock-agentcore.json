@@ -74,5 +74,58 @@
       ],
       "checked": "2026-11-27"
     }
+  },
+  "runs": {
+    "place": {
+      "value": "managed",
+      "what": "AgentCore Runtime is a serverless hosting environment where each session runs in its own microVM.",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
+          "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime"
+        }
+      ],
+      "checked": "2026-12-07"
+    },
+    "runtimes": {
+      "support": "yes",
+      "what": "Direct code deployment supports Python 3.10 to 3.14 and Node.js 22.",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-code-deploy-supported-runtimes.html",
+          "title": "Supported language runtimes and deprecation policy"
+        }
+      ],
+      "checked": "2026-12-07",
+      "available": [
+        {
+          "name": "python",
+          "versions": [
+            "3.10",
+            "3.11",
+            "3.12",
+            "3.13",
+            "3.14"
+          ]
+        },
+        {
+          "name": "node",
+          "versions": [
+            "22"
+          ]
+        }
+      ]
+    },
+    "container": {
+      "support": "yes",
+      "what": "Runtime also deploys container images, which carry the agent's own dependencies; direct code deployment is the other way.",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-code-deploy.html",
+          "title": "Get started with AgentCore Runtime direct code deployment"
+        }
+      ],
+      "checked": "2026-12-07"
+    }
   }
 }

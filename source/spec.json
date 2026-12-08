@@ -2,7 +2,7 @@
   "format": "spec-v1",
   "product": {
     "name": "inspect",
-    "version": "0.8.0",
+    "version": "0.11.0",
     "kind": "agent"
   },
   "purpose": "Inspect takes a public GitHub repository address and, optionally, a commit, reads the code at that commit without running any of it, and hands back an inspection report on what it does and how safe it is. The repository may hold an agent, or a plugin or skills for a person's own coding tool (Claude Code, Cursor, Codex and others), which runs on that person's machine with their files and their credentials. The report is a list of findings in eight sections, each finding standing on its own and citing a file and line at the commit. Its readers are the person in charge of a department's agents, deciding whether to bring in an outside agent, and an IT, security or team lead deciding whether employees may install a plugin, before anything is installed or given a credential. It judges no fit with anyone's plan, matches the agent to no catalog role and gives no bring-it-in-or-not verdict.",
@@ -1852,6 +1852,13 @@
           "source": {
             "said": "The owner, 2026-12-06, approved the Portability tab's redesign from a prototype (\"build it for real\"), after an earlier mock that cut content (\"you gutted the content... all I wanted was it formatted and grouped better\"): portability is the subject and moving is a follow-on; every line the tab showed stays, word for word, from the same data."
           }
+        },
+        {
+          "id": "F6.R15",
+          "kind": "behavior",
+          "priority": "must",
+          "verify": "test",
+          "shall": "For each harness of the catalogue, the agent shall say by rule whether the agent runs there as it is (its packaging loads and the harness has the runtimes, programs and systems it needs), runs unchanged in a container (the harness accepts a custom container, so its needs go in the image), or needs a port (it would be rewritten into a language or framework the harness has, named), or that this is not known, and which of its runtimes and programs fail there; from the agent's agent-runtime-requirements.json, or from its code where it has none, set against the `runs` cells of the pinned database, each of which cites the maker's documentation; and it shall never read a fact the database does not give as a no."
         }
       ],
       "acceptance": [
@@ -1953,6 +1960,13 @@
           "gherkin": "Scenario: The coupling level\n  Given light and moderate ties, 2 of 4 basics followed and no gap\n  Then the grade is Moderate\n  And with a tie that takes five files to swap it is High\n  And with no tie and two thirds of the basics followed it is Low\n  And with a gap in every destination checked it is High",
           "checks": [
             "F6.R14"
+          ]
+        },
+        {
+          "id": "F6.A15",
+          "gherkin": "Scenario: As it is, in a container, or a port\n  Given an agent that needs Node 22 and a program, and harnesses whose data names their runtimes, programs and whether they take a custom container\n  Then a harness that loads its skills and has both reads as it is\n  And one that takes a custom container but lacks Node 22 reads as in a container, naming Node 22\n  And one that takes none and lacks the runtime reads as a port, naming the framework it would be rewritten in\n  And a harness whose data says nothing reads as not known",
+          "checks": [
+            "F6.R15"
           ]
         }
       ]

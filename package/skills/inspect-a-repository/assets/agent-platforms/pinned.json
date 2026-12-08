@@ -2,21 +2,21 @@
   "about": "A copy of AgentMesh's agent platforms database (data/agent-platforms), taken byte for byte at one AgentMesh commit. Inspect reads it to say how tied an agent is to its platform and what moving it would take. To take a newer copy: copy the folder again from the new commit, set commit, checked and every sha256 here, run the tests, release; that is a normal pull request.",
   "repository": "https://github.com/jeffrschneider/AgentMesh",
   "path": "data/agent-platforms",
-  "commit": "3f024f06e4ea311bbace418807ddfa1a0358782f",
-  "committed": "2026-11-27",
+  "commit": "9dd1faad12423e4815556c14809d673b2a27ea36",
+  "committed": "2026-12-07",
   "checked": "2026-11-27",
   "files": [
     {
       "file": "README.md",
-      "sha256": "75cda2fdcda97dbd31f637dad63af25b2ec33092bd907abf020819381ae543e3"
+      "sha256": "727a60627656596f7466a375fb1fc2a2ab3e8efe1e7c47795384faa2eae715b9"
     },
     {
       "file": "harness.schema.json",
-      "sha256": "66183010f29ffcd4ee215a31f20cceed949a71f73344360f839775db70a15f90"
+      "sha256": "f88d9b81739aec467ea40f0e42efe3e60d01ff57877a687065d9448adec17132"
     },
     {
       "file": "harnesses/bedrock-agentcore.json",
-      "sha256": "d7292f2ee64234178a80cd20cb615094430f4c4ead0481822c14bfa3857c3976"
+      "sha256": "625a7aa2c653ed8720fb1dad5e97c2f7d57e0dfb7d194756fd271995ed68f0b0"
     },
     {
       "file": "harnesses/chatgpt.json",
@@ -32,11 +32,11 @@
     },
     {
       "file": "harnesses/claude-code.json",
-      "sha256": "63d4f07ac054da2e09230ba9f3a5fd7e1f07f59dbf591f6be58af3b9bf08ec4b"
+      "sha256": "baf14d3336106c628b48d2af8b6e6f0a2d985c43b711e4a09016884da06231c4"
     },
     {
       "file": "harnesses/claude-managed-agents.json",
-      "sha256": "ca0e58e3fa0b9a79a3e5ef4524c8847c07236776d9f4f39739afbbe00aed38ab"
+      "sha256": "1f17788a37a1591e2a600cdd4fc2b32d00657f8ccd4a8200f6b431532d52c0ad"
     },
     {
       "file": "harnesses/codex.json",
@@ -56,7 +56,7 @@
     },
     {
       "file": "harnesses/gemini-agent-runtime.json",
-      "sha256": "8d91564c1f21ea842ccf4190168a15334125ab6004ed70806f571490ef974472"
+      "sha256": "253d922f7a578577fbdbd0dd9df329691936162b409f85b6cf9271354b69391b"
     },
     {
       "file": "harnesses/gemini.json",
@@ -64,7 +64,7 @@
     },
     {
       "file": "harnesses/langsmith-agent-server.json",
-      "sha256": "fa94899395597bf19bddb358d88258c140d2e630132022f6c4022713ff52cb5e"
+      "sha256": "175decf3cef7d2022ccde4d4b73c1022c7256edb1402214febdbd3eea79985d6"
     },
     {
       "file": "harnesses/mastra-platform.json",
