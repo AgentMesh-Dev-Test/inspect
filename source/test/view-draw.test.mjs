@@ -1033,10 +1033,10 @@ test("[F6.A15] 0.11.0: each Run it in card opens on its verdict, a word and a sh
   const cards = shownPanel(p.app).querySelectorAll("section.run");
   assert.deepEqual(cards.map((c) => c.querySelector(".pill").textContent), ["Runs as it is", "Runs in a container", "Needs a port", "Not known"], "a word for each verdict, with its shape in the pill");
   assert.equal(cards.every((c) => c.querySelector(".pill svg")), true, "and a shape");
-  const gem = cards[1].querySelectorAll(".need").map((n) => n.textContent);
+  const gem = cards[1].querySelectorAll(".runneed").map((n) => n.textContent);
   assert.deepEqual(gem[0].startsWith("Container only"), true, "the need that fails comes first");
   assert.match(gem[0], /Node\.js >=22: available only in a custom container\./);
   assert.match(cards[2].querySelector(".port").textContent, /^Rewrite it in LangGraph \(python and typescript\)\.$/);
-  assert.equal(cards[3].querySelectorAll(".need").length, 0, "no needs to say when the database does not say");
-  assert.ok(/\.fit \.need[^}]*line-height/.test(style));
+  assert.equal(cards[3].querySelectorAll(".runneed").length, 0, "no needs to say when the database does not say");
+  assert.ok(/\.fit \.runneed[^}]*line-height/.test(style));
 });

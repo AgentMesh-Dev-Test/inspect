@@ -308,7 +308,7 @@ test("[F7.R2] [F7.A4] the report's Markdown and working copy draw nothing from t
     delete without.composition;
     assert.equal(markdownOf(out.report), markdownOf(without), "the Markdown is the same with or without it");
     assert.ok(!/composition/i.test(markdownOf(out.report)));
-    const about = { owner: "acme", name: "maker", url: "u", sha: "a".repeat(40), checked: true, date: null, version: "0.11.0", started_at: "2026-12-05T00:00:00Z" };
+    const about = { owner: "acme", name: "maker", url: "u", sha: "a".repeat(40), checked: true, date: null, version: "0.11.1", started_at: "2026-12-05T00:00:00Z" };
     const copy = workingCopy({ about, findings: out.report.findings, stage: "x" });
     assert.ok(!JSON.stringify(copy).includes("composition"));
   });
@@ -319,8 +319,8 @@ test("[F7.R2] the descriptor declares the composition as an output, and its text
   const o = d.offerings[0].outputs.find((x) => x.name === "composition");
   assert.deepEqual([o.kind, o.when], ["application/json", "per_task"]);
   assert.match(o.about, /commonagent\.net\/composition/);
-  assert.equal(d.agent_version, "0.11.0");
+  assert.equal(d.agent_version, "0.11.1");
   const p = JSON.parse(readFileSync(join(ROOT, "plugin.json"), "utf8"));
-  assert.equal(p.version, "0.11.0");
+  assert.equal(p.version, "0.11.1");
   assert.ok(p.extensions["net.agentdoc.package"].build.skills["inspect-a-repository"].scripts.includes("scripts/composition.mjs"));
 });
