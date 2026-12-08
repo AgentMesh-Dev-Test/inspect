@@ -60,7 +60,7 @@ import { guidanceOf } from "./guidance.mjs";
 import { applyGroups, applySingleProvider, groupFindings, modelProvider } from "./needs.mjs";
 import { composeChecked, licenseOf, PIECE as COMPOSITION_PIECE, PIECE_MEDIA_TYPE, STANDARD as COMPOSITION_STANDARD } from "./composition.mjs";
 
-export const VERSION = "0.11.0";
+export const VERSION = "0.11.1";
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
